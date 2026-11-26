@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "rivi-workspace",
+  "name": "arakun-workspace",
   "main": "./workers/app.ts",
   "compatibility_date": "2026-10-19",
   "compatibility_flags": ["nodejs_compat"],
@@ -12,14 +12,14 @@
   // or the Deploy to Cloudflare button (README, Deploy). Local development overrides any of these in .dev.vars (see
   // .dev.vars.local.example).
   "vars": {
-    "APP_NAME": "Workspace",
+    "APP_NAME": "Arakun Workspace",
     // Where the workspace runs: the origin of every link in a mail, the relying party of every passkey and the
     // origin the sign-in forms must post from. Set it to the Worker's address: the custom domain in `routes` below,
     // or its workers.dev address.
-    "APP_URL": "https://workspace.example.com",
+    "APP_URL": "https://workspace.arakun.dev",
     // Every mailbox is an address on this domain: onboarded in Email Service → Email Sending (DKIM, SPF, DMARC), so
     // the Worker sends as <mailbox>@<domain>, and in Email Routing (the MX), so inbound mail reaches `email()`.
-    "MAIL_DOMAIN": "example.com",
+    "MAIL_DOMAIN": "arakun.dev",
     // Amazon SES's region (`@rivi-software/workers-mail`): mail goes out through SES once the secrets
     // SES_ACCESS_KEY_ID and SES_SECRET_ACCESS_KEY are set too (README, Amazon SES), and through the EMAIL binding
     // until then.
@@ -27,7 +27,7 @@
     // Every AI feature at once (app/lib/ai.ts): "off" turns the Assistant off (its pages, its API and every link to
     // it), Mail's summary and draft, and the search by meaning's indexing, so nothing a person keeps reaches a model;
     // anything else leaves them on.
-    "AI_FEATURES": "on",
+    "AI_FEATURES": "off",
     // While Duo is set up (the DUO_* secrets) but cannot take sign-ins: "true" lets the password alone in for someone
     // without an authenticator app; anything else refuses them until Duo answers again (docs/SSO.md).
     "DUO_FAIL_OPEN": "false",
@@ -57,7 +57,8 @@
   // (`routes`); without one the Worker answers on its workers.dev address (`workers_dev`). Either way there is one
   // origin for sessions and cookies, which APP_URL above must name; preview URLs are off for the same reason.
   // "routes": [{ "pattern": "workspace.example.com", "custom_domain": true }],
-  "workers_dev": true,
+  "workers_dev": false,
+  "routes": [{ "pattern": "workspace.arakun.dev", "custom_domain": true }],
   "preview_urls": false,
 
   // Inbound mail. Email Routing delivers an address to this Worker's email() handler through a rule, and Wrangler
@@ -66,7 +67,7 @@
   // catch-all made in the dashboard is a destructive change Wrangler applies only after an interactive yes. Mail for
   // an address that is no mailbox or alias is refused by the Worker, so the sender gets a bounce (README, Email
   // Routing). Empty until the mail domain is onboarded in Email Routing.
-  "addresses": [],
+  "addresses": ["rik@arakun.dev", "socials@arakun.dev"],
 
   // The cron: every minute the Worker wakes the snoozed conversations that are due, sends the scheduled messages
   // that are due, takes a batch of each running mailbox import and reads a few conversations and files into the
@@ -87,15 +88,15 @@
   // Workers AI's bge-m3 (1024 dimensions, cosine). The index must exist before the deploy that binds it, as the
   // buckets must (README, Deploy): `wrangler vectorize create workspace-search --dimensions=1024 --metric=cosine`.
   // Vectorize has no local simulator: in local dev and the tests the Assistant searches by words.
-  "vectorize": [{ "binding": "SEARCH", "index_name": "workspace-search" }],
+  "vectorize": [{ "binding": "SEARCH", "index_name": "arakun-workspace-search" }],
 
   // The database: `wrangler d1 create workspace-db` once, then paste its id here (README, Deploy); the Deploy to
   // Cloudflare button makes it and writes the id itself. The scripts name it by its binding, DB, never by this name.
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "workspace-db",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_name": "arakun-workspace-db",
+      "database_id": "1b92d8ce-b081-417a-bd82-b59133e08c64",
       "migrations_dir": "migrations"
     }
   ],
@@ -106,8 +107,8 @@
   // longer has from it, so a tab on an earlier build can still load its chunks for 7 days after the deploy that
   // replaced it (`wrangler kv namespace create workspace-previous-assets`).
   "kv_namespaces": [
-    { "binding": "KV", "id": "00000000000000000000000000000000" },
-    { "binding": "PREVIOUS_ASSETS", "id": "00000000000000000000000000000001" }
+    { "binding": "KV", "id": "9a744bc6464d439a8e3915cdcd100c44" },
+    { "binding": "PREVIOUS_ASSETS", "id": "e995af79efa149fa98ee3698a277202d" }
   ],
 
   // MAIL: raw inbound messages (.eml) and every attachment, inbound and sent, private to the mailbox's owner.
@@ -115,7 +116,7 @@
   // and a signing request's original and signed copy (`signing/<request>/…`). Both buckets are made once by hand
   // (README, Deploy): `wrangler deploy` fails on a binding whose bucket does not exist.
   "r2_buckets": [
-    { "binding": "MAIL", "bucket_name": "workspace-mail" },
-    { "binding": "DRIVE", "bucket_name": "workspace-drive" }
+    { "binding": "MAIL", "bucket_name": "arakun-workspace-mail" },
+    { "binding": "DRIVE", "bucket_name": "arakun-workspace-drive" }
   ]
 }
