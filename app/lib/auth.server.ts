@@ -29,7 +29,12 @@ import {
 } from "~/db/schema";
 import type { User } from "~/db/schema";
 
+import { base64UrlDecode } from "./crypto";
+import { duoEnabled } from "./duo/enabled";
+import { isJsonObject, stringOrNull } from "./guards";
+import type { parseJsonObject } from "./guards";
 import { newId, nowIso } from "./ids";
+import { twoFactorRequired } from "./workspace-settings.server";
 
 /** Where Better Auth answers, before TanStack Start (`workers/worker.ts`). */
 export const AUTH_PATH = "/api/auth";
@@ -138,6 +143,215 @@ export const generatePassword = (): string => {
   return Array.from(bytes, (b) => alphabet[b % alphabet.length]).join("");
 };
 
+// ---------- how a session was signed in (RFC 8176 `amr`) ----------
+
+/**
+ * How a session was signed in, as RFC 8176 names the methods: what an application that signs in through the
+ * workspace reads from the ID token's `amr` (docs/SSO.md). `pwd` a password, `otp` a one-time code (the
+ * authenticator app, or Duo's), `pop` proof of a key the person holds (a passkey), `mfa` two factors.
+ */
+export type Amr = readonly string[];
+
+/** The authenticator data's flags byte follows the 32-byte RP ID hash; bit 2 is User Verified (WebAuthn §6.1). */
+const UV_FLAG = 0x04;
+
+/**
+ * The `authenticatorData` of the passkey assertion a sign-in posted to the passkey plugin (`response.response`, as
+ * `@simplewebauthn/browser` sends it), or null when the body carries none.
+ */
+const assertionAuthenticatorData = (
+  body: ReturnType<typeof parseJsonObject> | null
+): string | null => {
+  const credential = isJsonObject(body?.response) ? body.response : null;
+
+  const response = isJsonObject(credential?.response)
+    ? credential.response
+    : null;
+
+  return stringOrNull(response?.authenticatorData);
+};
+
+/**
+ * Whether the passkey that signed in also verified the person (a fingerprint, a face, the device's PIN): then it is two
+ * factors in one, something held and something known or been. Read after the plugin verified the assertion, since a
+ * session is only made for one that checked out.
+ */
+export const passkeyVerifiedUser = (
+  authenticatorData: string | null
+): boolean => {
+  if (!authenticatorData) {
+    return false;
+  }
+
+  try {
+    const flags = base64UrlDecode(authenticatorData)[32] ?? 0;
+
+    // oxlint-disable-next-line eslint/no-bitwise -- a flag of the authenticator data is one bit of its flags byte
+    return (flags & UV_FLAG) !== 0;
+  } catch {
+    return false;
+  }
+};
+
+/**
+ * What a session Better Auth makes says about the sign-in, by the endpoint that made it. The password alone is
+ * `pwd`; for a person with an authenticator app it is `pwd mfa`, since Better Auth keeps that session only on a device
+ * the code trusted within 30 days (otherwise it is deleted at once for the code's step). The code itself, or a backup
+ * code, is `pwd otp mfa`. A passkey is `pop`, and `pop mfa` when it verified the person. A session made anew for a
+ * signed-in person (a new password, the authenticator app turned on) keeps what the one before it said, and one made
+ * by an endpoint not listed here says nothing.
+ */
+export const amrForSignIn = (input: {
+  path: string;
+  authenticatorData: string | null;
+  twoFactorEnabled: boolean;
+  current: string | null;
+}): string | null => {
+  switch (input.path) {
+    case "/sign-in/email": {
+      return input.twoFactorEnabled ? "pwd mfa" : "pwd";
+    }
+
+    case "/two-factor/verify-totp":
+    case "/two-factor/verify-backup-code": {
+      // A sign-in's code follows the password. The code that turns the app on for a signed-in person adds to what
+      // their session said.
+      return input.current
+        ? [...new Set([...amrList(input.current), "otp", "mfa"])].join(" ")
+        : "pwd otp mfa";
+    }
+
+    case "/passkey/verify-authentication": {
+      return passkeyVerifiedUser(input.authenticatorData) ? "pop mfa" : "pop";
+    }
+
+    default: {
+      return input.current;
+    }
+  }
+};
+
+/** A session's `amr` column as the list an ID token carries: empty for a session that recorded nothing. */
+export const amrList = (amr: string | null | undefined): string[] =>
+  (amr ?? "").split(" ").filter(Boolean);
+
+/** Whether a session was signed in with two factors: the code after the password, Duo, or a passkey that verified the person. */
+export const signedInWithTwoFactors = (amr: string | null | undefined) =>
+  amrList(amr).includes("mfa");
+
+/** The endpoints a session proves a second factor through, which make it anew with `mfa` (`amrForSignIn`). */
+const SECOND_FACTOR_PATHS: ReadonlySet<string> = new Set([
+  "/two-factor/verify-totp",
+  "/two-factor/verify-backup-code",
+]);
+
+// ---------- two-factor sign-in, required (Settings → People) ----------
+
+/** Where a session the workspace asks a second factor of goes: the authenticator app's setup, then `next`. */
+export const TWO_FACTOR_SETUP_PATH = "/two-factor/setup";
+
+export const twoFactorSetupHref = (next: string) =>
+  `${TWO_FACTOR_SETUP_PATH}?${new URLSearchParams({ next })}`;
+
+/**
+ * Better Auth's endpoints that change or show a person's second factors. While two-factor sign-in is required, a
+ * session signed in with the password alone reaches the first two only, and only for a person with no second factor
+ * yet: otherwise a stolen password would set up its own authenticator app beside the person's passkey. A sign-in's
+ * own code step carries no session, so the guard never sees it.
+ */
+const SECOND_FACTOR_SETTINGS: ReadonlySet<string> = new Set([
+  "/two-factor/enable",
+  "/two-factor/verify-totp",
+  "/two-factor/disable",
+  "/two-factor/get-totp-uri",
+  "/two-factor/generate-backup-codes",
+  "/two-factor/view-backup-codes",
+  "/passkey/generate-register-options",
+  "/passkey/verify-registration",
+  "/passkey/delete-passkey",
+  "/passkey/update-passkey",
+]);
+
+const ENROLMENT_PATHS: ReadonlySet<string> = new Set([
+  "/two-factor/enable",
+  "/two-factor/verify-totp",
+]);
+
+/**
+ * Why a request to one of `SECOND_FACTOR_SETTINGS` is refused while two-factor sign-in is required, or null when it
+ * may go on: nobody turns their authenticator app off, and a session without a second factor only sets up the first.
+ */
+export const secondFactorChangeRefusal = (input: {
+  path: string;
+  required: boolean;
+  signedInWithTwoFactors: boolean;
+  twoFactorEnabled: boolean;
+  hasPasskey: boolean;
+}): string | null => {
+  if (!(input.required && SECOND_FACTOR_SETTINGS.has(input.path))) {
+    return null;
+  }
+
+  if (input.path === "/two-factor/disable") {
+    return "This workspace requires two-factor sign-in, so the authenticator app stays on. If you lose it, an admin can reset it.";
+  }
+
+  if (input.signedInWithTwoFactors) {
+    return null;
+  }
+
+  if (
+    ENROLMENT_PATHS.has(input.path) &&
+    !input.twoFactorEnabled &&
+    !input.hasPasskey
+  ) {
+    return null;
+  }
+
+  return "Sign in with your authenticator app or passkey first.";
+};
+
+/** The guard of `SECOND_FACTOR_SETTINGS` for a session: reads the switch and the person only when it has to. */
+const refuseSecondFactorChange = async (
+  db: Database,
+  path: string,
+  session: { userId: string; amr?: unknown }
+): Promise<string | null> => {
+  const withTwoFactors = signedInWithTwoFactors(stringOrNull(session.amr));
+
+  // With two factors, only turning the app off is ever refused.
+  if (withTwoFactors && path !== "/two-factor/disable") {
+    return null;
+  }
+
+  if (!(await twoFactorRequired(db))) {
+    return null;
+  }
+
+  const [person, passkey] = await Promise.all([
+    db.query.users.findFirst({
+      columns: { twoFactorEnabled: true },
+      where: eq(users.id, session.userId),
+    }),
+    db.query.passkeys.findFirst({
+      columns: { id: true },
+      where: eq(passkeys.userId, session.userId),
+    }),
+  ]);
+
+  return secondFactorChangeRefusal({
+    path,
+    required: true,
+    signedInWithTwoFactors: withTwoFactors,
+    twoFactorEnabled: person?.twoFactorEnabled ?? false,
+    hasPasskey: !!passkey,
+  });
+};
+
+/** The session row's `amr` before the hook: what its maker asked for (`startSession`), or nothing. */
+const amrAsked = (session: ReturnType<typeof parseJsonObject>): string | null =>
+  stringOrNull(session.amr) || null;
+
 // ---------- the Better Auth instance ----------
 
 type RateLimitStorage = NonNullable<
@@ -211,6 +425,8 @@ const loadBetterAuth = () =>
     import("better-auth/adapters/drizzle"),
     import("better-auth/plugins"),
     import("@better-auth/passkey"),
+    // Part of the graph `better-auth` loads already; imported here, never with the Worker.
+    import("better-auth/api"),
   ]);
 
 /** The Better Auth instance for this Worker's bindings: its database, secret, address and plugins. */
@@ -222,6 +438,7 @@ export const createAuth = async (env: Env, db: Database = createDb(env.DB)) => {
     { drizzleAdapter },
     { bearer, twoFactor },
     { passkey },
+    { createAuthMiddleware, getSessionFromCtx },
   ] = await loadBetterAuth();
 
   return betterAuth({
@@ -255,6 +472,10 @@ export const createAuth = async (env: Env, db: Database = createDb(env.DB)) => {
       },
     },
     session: {
+      // How the person signed in (`amrForSignIn`), written by the hook below and never by a client.
+      additionalFields: {
+        amr: { type: "string", required: false, input: false },
+      },
       expiresIn: SESSION_TTL_SECONDS,
       updateAge: 60 * 60 * 24,
       // Every request reads the session row: "Sign out everywhere" and a new password end a session at once, not
@@ -290,7 +511,38 @@ export const createAuth = async (env: Env, db: Database = createDb(env.DB)) => {
       "/change-email",
       "/delete-user",
       "/delete-user/callback",
+      // With Duo on, a password sign-in goes through `passwordSignIn` and Duo's prompt alone: Better Auth's own
+      // HTTP route would hand out a session on the password, without Duo. The server still calls `signInEmail`
+      // when Duo cannot take sign-ins and the person's authenticator app stands in for it.
+      ...(duoEnabled(env) ? ["/sign-in/email"] : []),
     ],
+    hooks: {
+      // While two-factor sign-in is required, what a session may change of its second factors
+      // (`secondFactorChangeRefusal`).
+      before: createAuthMiddleware(async (ctx) => {
+        if (!SECOND_FACTOR_SETTINGS.has(ctx.path)) {
+          return;
+        }
+
+        const found = await getSessionFromCtx(ctx);
+
+        if (!found) {
+          return;
+        }
+
+        const refusal = await refuseSecondFactorChange(db, ctx.path, {
+          userId: found.user.id,
+          amr: found.session.amr,
+        });
+
+        if (refusal) {
+          throw new APIError("FORBIDDEN", {
+            message: refusal,
+            code: "TWO_FACTOR_REQUIRED",
+          });
+        }
+      }),
+    },
     advanced: {
       cookiePrefix: COOKIE_PREFIX,
       ipAddress: { ipAddressHeaders: ["cf-connecting-ip"] },
@@ -302,11 +554,21 @@ export const createAuth = async (env: Env, db: Database = createDb(env.DB)) => {
       session: {
         create: {
           // Deactivated people keep their mail but cannot sign in, by any way in.
-          before: async (session) => {
+          // Each session also records how the person signed in (`amrForSignIn`), unless its maker named it
+          // (`startSession`, after Duo).
+          before: async (session, context) => {
             const row = await db.query.users.findFirst({
-              columns: { active: true },
+              columns: { active: true, twoFactorEnabled: true, kind: true },
               where: eq(users.id, session.userId),
             });
+
+            // A group inbox has no password or passkey, but nobody is ever signed in as one, whatever goes wrong.
+            if (row?.kind === "group") {
+              throw new APIError("FORBIDDEN", {
+                message: "A group inbox cannot sign in.",
+                code: "GROUP_SIGN_IN",
+              });
+            }
 
             if (!row?.active) {
               throw new APIError("FORBIDDEN", {
@@ -315,6 +577,27 @@ export const createAuth = async (env: Env, db: Database = createDb(env.DB)) => {
                 code: "ACCOUNT_DEACTIVATED",
               });
             }
+
+            // What the session's maker named, which a session made anew for a signed-in person carries over from
+            // the one before it; a code that turns the authenticator app on adds its factor to that.
+            const asked = amrAsked(session);
+            const path = context?.path ?? "";
+
+            const amr =
+              context && (asked === null || SECOND_FACTOR_PATHS.has(path))
+                ? amrForSignIn({
+                    path,
+                    authenticatorData: assertionAuthenticatorData(
+                      isJsonObject(context.body) ? context.body : null
+                    ),
+                    twoFactorEnabled: row.twoFactorEnabled,
+                    current:
+                      asked ??
+                      stringOrNull(context.context.session?.session.amr),
+                  })
+                : asked;
+
+            return { data: { ...session, amr } };
           },
           // When the person last signed in, for the People page.
           after: async (session) => {
@@ -394,24 +677,159 @@ export const readCookie = (request: Request, name: string): string | null => {
   return null;
 };
 
-/** The person behind the request's session cookie (or bearer token), while they are active; else null. */
+/**
+ * The person behind the request's session cookie (or bearer token), while they are active, and the session's own
+ * facts; null otherwise. `owesSecondFactor`: the workspace requires two-factor sign-in and the session was signed in
+ * without it, so it reaches the authenticator app's setup alone (`TWO_FACTOR_SETUP_PATH`). The switch is read only
+ * for a session without `mfa`.
+ */
+export const getSessionState = async (
+  request: Request,
+  env: Env,
+  db: Database
+) => {
+  const auth = await authFor(env);
+  const found = await auth.api.getSession({ headers: request.headers });
+
+  if (!found) {
+    return null;
+  }
+
+  const user = await db.query.users.findFirst({
+    where: eq(users.id, found.user.id),
+  });
+
+  if (!user?.active) {
+    return null;
+  }
+
+  const owesSecondFactor =
+    !signedInWithTwoFactors(found.session.amr) && (await twoFactorRequired(db));
+
+  return { user, session: found.session, owesSecondFactor };
+};
+
+/**
+ * The person behind the request's session cookie (or bearer token), while they are active and signed in as the
+ * workspace requires; else null.
+ */
 export const getSessionUser = async (
   request: Request,
   env: Env,
   db: Database
 ): Promise<User | null> => {
-  const auth = await authFor(env);
-  const session = await auth.api.getSession({ headers: request.headers });
+  const state = await getSessionState(request, env, db);
 
-  if (!session) {
+  return state && !state.owesSecondFactor ? state.user : null;
+};
+
+/** Who is signed in on a request, and how: what the identity provider puts in an ID token (`sid`, `auth_time`, `amr`). */
+export interface SessionIdentity {
+  user: User;
+  /** The session's id: the ID token's `sid`. */
+  sid: string;
+  /** When the person signed in, in seconds since the epoch: the ID token's `auth_time`. */
+  authTime: number;
+  amr: string[];
+}
+
+/**
+ * The person behind the request's session, with the session's own facts; null without an active person, or for a
+ * session that still owes the second factor the workspace requires.
+ */
+export const getSessionIdentity = async (
+  request: Request,
+  env: Env,
+  db: Database
+): Promise<SessionIdentity | null> => {
+  const state = await getSessionState(request, env, db);
+
+  if (!state || state.owesSecondFactor) {
     return null;
   }
 
-  const user = await db.query.users.findFirst({
-    where: eq(users.id, session.user.id),
+  return {
+    user: state.user,
+    sid: state.session.id,
+    authTime: Math.floor(new Date(state.session.createdAt).getTime() / 1000),
+    amr: amrList(state.session.amr),
+  };
+};
+
+/** The HMAC better-call signs a cookie's value with, as Better Auth reads its session cookie back. */
+const signCookieValue = async (value: string, secret: string) => {
+  const key = await crypto.subtle.importKey(
+    "raw",
+    new TextEncoder().encode(secret),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"]
+  );
+
+  const signature = new Uint8Array(
+    await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(value))
+  );
+
+  return encodeURIComponent(
+    `${value}.${btoa(String.fromCodePoint(...signature))}`
+  );
+};
+
+/**
+ * A session for a sign-in the workspace confirmed itself rather than through Better Auth (the password, then Duo:
+ * `duo.server.ts`), saying how (`amr`), and the `Set-Cookie` that carries it, as Better Auth would have written it.
+ * The session hook still refuses a deactivated person.
+ */
+export const startSession = async (
+  request: Request,
+  env: Env,
+  userId: string,
+  amr: Amr
+): Promise<string> => {
+  const auth = await authFor(env);
+  const context = await auth.$context;
+
+  const session = await context.internalAdapter.createSession(userId, false, {
+    amr: amr.join(" "),
+    ipAddress: request.headers.get("cf-connecting-ip"),
+    userAgent: request.headers.get("user-agent"),
   });
 
-  return user?.active ? user : null;
+  const cookie = context.authCookies.sessionToken;
+  const { attributes } = cookie;
+
+  return [
+    `${cookie.name}=${await signCookieValue(session.token, context.secret)}`,
+    `Max-Age=${context.sessionConfig.expiresIn}`,
+    `Path=${attributes.path ?? "/"}`,
+    attributes.httpOnly === false ? null : "HttpOnly",
+    `SameSite=${attributes.sameSite ?? "Lax"}`,
+    attributes.secure ? "Secure" : null,
+  ]
+    .filter(Boolean)
+    .join("; ");
+};
+
+/**
+ * Signs the browser out of the session the request carries, through Better Auth: the row goes, and the answer's
+ * `Set-Cookie` headers clear the cookie. Nothing to end answers no headers.
+ */
+export const endCurrentSession = async (
+  request: Request,
+  env: Env
+): Promise<string[]> => {
+  const auth = await authFor(env);
+
+  if (!(await auth.api.getSession({ headers: request.headers }))) {
+    return [];
+  }
+
+  const res = await auth.api.signOut({
+    headers: request.headers,
+    asResponse: true,
+  });
+
+  return res.headers.getSetCookie();
 };
 
 export const requireUser = async (
@@ -419,17 +837,19 @@ export const requireUser = async (
   env: Env,
   db: Database
 ): Promise<User> => {
-  const user = await getSessionUser(request, env, db);
+  const state = await getSessionState(request, env, db);
+  const url = new URL(request.url);
+  const next = url.pathname + url.search;
 
-  if (!user) {
-    const url = new URL(request.url);
-    throw redirect({
-      to: "/login",
-      search: { next: url.pathname + url.search },
-    });
+  if (!state) {
+    throw redirect({ to: "/login", search: { next } });
   }
 
-  return user;
+  if (state.owesSecondFactor) {
+    throw redirect({ href: twoFactorSetupHref(next) });
+  }
+
+  return state.user;
 };
 
 // ---------- passwords and sessions of a person ----------
@@ -507,6 +927,9 @@ const REVOCATIONS = {
   deactivation: { sessions: true, resetLinks: true },
   // A confirmed address taken off the list: someone removes one when that inbox is no longer theirs.
   "recovery-address-removed": { sessions: false, resetLinks: true },
+  // Removed for good (`removePerson`): deactivation ended these already, but the rows that let anyone in go at once,
+  // not when the cron reaches them.
+  removal: { sessions: true, resetLinks: true },
 } as const satisfies Record<string, { sessions: boolean; resetLinks: boolean }>;
 
 /** Why a person's credentials changed, which decides what a revocation ends. */
