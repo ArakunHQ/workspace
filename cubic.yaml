@@ -14,12 +14,12 @@ reviews:
   resolve_threads_when_addressed: true
   auto_approve: disabled
   ignore:
-    # Generated: Start writes the route tree, drizzle-kit the snapshots, d1-migrations the journal.
+    # Generated: Start writes the route tree, drizzle-kit the snapshots, d1-migrations the journal. The lockfile stays
+    # in: it decides which package versions run.
     files:
       - app/routeTree.gen.ts
       - migrations/meta/**
       - migrations/JOURNAL.json
-      - pnpm-lock.yaml
   custom_instructions: |
     AGENTS.md is the project's rulebook, and CONTRIBUTING.md the rules for a pull request: hold a change to both.
     Names, comments and docs are plain English, and a comment says why, not what. A change keeps AGENTS.md,
@@ -72,9 +72,10 @@ pr_descriptions:
 issues:
   fix_with_cubic_buttons: true
   pr_comment_fixes: true
+  coding_agent_provider: cubic
   auto_fix: on_demand
   coding_agent_instructions: |
-    Follow AGENTS.md. Never edit a file under migrations/: a schema change is made in app/db/schema.ts and generated
-    with `pnpm run db:generate`; if a fix needs one, leave it for the author. Keep AGENTS.md, docs/API.md and
-    docs/ARCHITECTURE.md true to what the fix changes. Run `pnpm run verify:static` and `pnpm run test` before you
-    push.
+    Follow AGENTS.md and CONTRIBUTING.md. Never edit a file under migrations/: a schema change is made in
+    app/db/schema.ts and generated with `pnpm run db:generate`; if a fix needs one, leave it for the author. Keep
+    AGENTS.md, docs/API.md, docs/ARCHITECTURE.md and GLOSSARY.md true to what the fix changes. Run
+    `pnpm run verify:static` and `pnpm run test` before you push.
