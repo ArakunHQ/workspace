@@ -596,7 +596,7 @@ const AccountMenu = ({
         )}
       >
         <BrandMark className="shrink-0 text-[20px]" />
-        <span className="truncate">{appName}</span>
+        <span className="truncate text-sm">{appName}</span>
         <ChevronsUpDown className="text-subtle ml-auto h-3.5 w-3.5 shrink-0" />
       </button>
     )}
