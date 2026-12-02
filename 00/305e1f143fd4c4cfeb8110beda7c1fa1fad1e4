@@ -1,0 +1,23 @@
+app/routes/_app/route.tsx
+  s_32ddc18b5bc6ab::t_ad03230412b1f5 599
+app/routes/s.$token.tsx
+  s_32ddc18b5bc6ab::t_ad03230412b1f5 178
+app/routes/s.sign.$token.tsx
+  s_32ddc18b5bc6ab::t_ad03230412b1f5 222
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "00305e1f143fd4c4cfeb8110beda7c1fa1fad1e4",
+  "prompts": {},
+  "sessions": {
+    "s_32ddc18b5bc6ab": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "78519b69-9879-48ed-a08f-a9820d446257",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Rik Visser <rik@rivi.software>"
+    }
+  }
+}
