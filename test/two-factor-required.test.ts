@@ -13,12 +13,15 @@ import {
   getSessionIdentity,
   getSessionState,
   secondFactorChangeRefusal,
+  secondFactorSetupDue,
 } from "~/lib/auth.server";
 import { peopleIntent, peopleSettings } from "~/lib/people.server";
 import { passwordSignIn } from "~/lib/sign-in.server";
 import {
+  secondFactorDueAt,
   setTwoFactorRequired,
   twoFactorRequired,
+  twoFactorRule,
 } from "~/lib/workspace-settings.server";
 
 import { base32Text, cookiesOf, enrolAuthenticator } from "./authenticator";
@@ -38,11 +41,13 @@ import {
 
 const { origin } = new URL(env.APP_URL);
 
-/** The switch, on or off, as an admin sets it. */
-const requireTwoFactor = async (on: boolean) => {
+/** The switch, on or off, as an admin sets it, with `graceDays` before it holds. */
+const requireTwoFactor = async (on: boolean, graceDays = 0) => {
   const admin = await adminMailbox("tfr-admin", "Tfr Admin");
-  await setTwoFactorRequired(db, admin.id, on);
+  await setTwoFactorRequired(db, admin.id, on, graceDays);
 };
+
+const DAY_MS = 24 * 60 * 60 * 1000;
 
 /** What the session behind a `cookie` header says about the person and its sign-in. */
 const stateOf = async (cookie: string) => {
@@ -299,6 +304,188 @@ describe("two-factor sign-in, required", () => {
       loaded: { on: true, by: admin.name },
       turnedOff: { message: "Two-factor sign-in is no longer required." },
       now: false,
+    });
+  });
+});
+
+describe("two-factor sign-in, required after a grace period", () => {
+  afterEach(async () => {
+    await requireTwoFactor(false);
+  });
+
+  it("lets a password session in until the grace period ends, then only to the setup", async () => {
+    const user = await mailbox("tfg-session");
+    await requireTwoFactor(true, 7);
+    const cookie = await sessionFor(user);
+    const now = Date.now();
+
+    const during = await getSessionState(withCookie(cookie), env, db, now);
+
+    const after = await getSessionState(
+      withCookie(cookie),
+      env,
+      db,
+      now + 8 * DAY_MS
+    );
+
+    const due = Date.parse(defined(during?.secondFactorDue, "the deadline"));
+    const signedIn = await userOf(cookie);
+
+    expect({
+      owesDuring: during?.owesSecondFactor,
+      dueInDays: Math.round((due - now) / DAY_MS),
+      owesAfter: after?.owesSecondFactor,
+      dueAfter: after?.secondFactorDue,
+      user: signedIn?.id,
+    }).toStrictEqual({
+      owesDuring: false,
+      dueInDays: 7,
+      owesAfter: true,
+      dueAfter: null,
+      user: user.id,
+    });
+  });
+
+  it("sends a password sign-in on to where it was going while the grace period runs", async () => {
+    const user = await mailbox("tfg-form");
+    await requireTwoFactor(true, 14);
+
+    const res = await signIn(user, "198.51.100.60");
+
+    expect(res.headers.get("location")).toBe("/drive");
+  });
+
+  it("reminds only someone with no second factor yet, and only during the grace period", async () => {
+    const plain = await mailbox("tfg-remind");
+    const withPasskey = await mailbox("tfg-remind-passkey");
+    await addPasskey(withPasskey);
+    const withApp = await mailbox("tfg-remind-app");
+    await enrolAuthenticator(withApp);
+    const now = Date.now();
+
+    const off = await secondFactorSetupDue(db, plain, now);
+    await requireTwoFactor(true, 3);
+
+    // As the rows read now: enrolling turned `twoFactorEnabled` on.
+    const [person, app] = await Promise.all(
+      [plain, withApp].map((u) =>
+        db.query.users.findFirst({ where: (t, { eq }) => eq(t.id, u.id) })
+      )
+    );
+
+    // The account is older than the requirement, so the grace period counts from the switch.
+    const { since } = await twoFactorRule(db);
+
+    const due = new Date(
+      Date.parse(defined(since, "the switch's moment")) + 3 * DAY_MS
+    ).toISOString();
+
+    expect({
+      off,
+      plain: await secondFactorSetupDue(db, defined(person, "plain"), now),
+      passkey: await secondFactorSetupDue(db, withPasskey, now),
+      app: await secondFactorSetupDue(db, defined(app, "app"), now),
+      over: await secondFactorSetupDue(
+        db,
+        defined(person, "plain"),
+        now + 4 * DAY_MS
+      ),
+    }).toStrictEqual({
+      off: null,
+      plain: due,
+      passkey: null,
+      app: null,
+      over: null,
+    });
+  });
+
+  it("lets a password session add a passkey during the grace period, but never turn the app off", async () => {
+    const user = await mailbox("tfg-guard");
+    await requireTwoFactor(true, 7);
+    const cookie = await sessionFor(user);
+    const auth = await authFor(env);
+
+    expect({
+      registerPasskey: await outcome(() =>
+        auth.api.generatePasskeyRegistrationOptions({
+          headers: browser(cookie),
+        })
+      ),
+      disable: await outcome(() =>
+        auth.api.disableTwoFactor({
+          body: { password: PASSWORD },
+          headers: browser(cookie),
+        })
+      ),
+    }).toStrictEqual({ registerPasskey: "ok", disable: "FORBIDDEN" });
+  });
+
+  it("counts from when it was turned on, which saving it again does not move", async () => {
+    await requireTwoFactor(true, 7);
+    const first = await twoFactorRule(db);
+    await requireTwoFactor(true, 14);
+    const second = await twoFactorRule(db);
+
+    expect({
+      first,
+      second: second.since,
+      days: second.graceDays,
+    }).toStrictEqual({
+      first: { required: true, since: first.since, graceDays: 7 },
+      second: first.since,
+      days: 14,
+    });
+  });
+
+  it("gives someone added later a grace period of their own", () => {
+    const rule = {
+      required: true,
+      since: "2026-11-01T00:00:00.000Z",
+      graceDays: 7,
+    };
+
+    expect([
+      secondFactorDueAt(rule, "2026-10-01T00:00:00.000Z")?.toISOString(),
+      secondFactorDueAt(rule, "2026-11-20T00:00:00.000Z")?.toISOString(),
+      secondFactorDueAt(
+        { ...rule, required: false },
+        "2026-10-01T00:00:00.000Z"
+      ),
+    ]).toStrictEqual([
+      "2026-11-08T00:00:00.000Z",
+      "2026-11-27T00:00:00.000Z",
+      null,
+    ]);
+  });
+
+  it("takes a grace period from the People form, only one of those offered", async () => {
+    const admin = await adminMailbox("tfg-admin", "Tfg Admin");
+    await addPasskey(admin);
+
+    const odd = await peopleIntent(
+      db,
+      env,
+      admin,
+      formOf({ intent: "two-factor-required", on: "on", graceDays: "5" })
+    );
+
+    const week = await peopleIntent(
+      db,
+      env,
+      admin,
+      formOf({ intent: "two-factor-required", on: "on", graceDays: "7" })
+    );
+
+    const loaded = await peopleSettings(db, env, admin);
+
+    expect({
+      odd,
+      week: week.message?.includes("7 days"),
+      graceDays: loaded.twoFactor.graceDays,
+    }).toStrictEqual({
+      odd: { error: "Pick one of the grace periods offered." },
+      week: true,
+      graceDays: 7,
     });
   });
 });

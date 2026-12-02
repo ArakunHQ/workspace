@@ -34,7 +34,7 @@ import { duoEnabled } from "./duo/enabled";
 import { isJsonObject, stringOrNull } from "./guards";
 import type { parseJsonObject } from "./guards";
 import { newId, nowIso } from "./ids";
-import { twoFactorRequired } from "./workspace-settings.server";
+import { secondFactorDueAt, twoFactorRule } from "./workspace-settings.server";
 
 /** Where Better Auth answers, before TanStack Start (`workers/worker.ts`). */
 export const AUTH_PATH = "/api/auth";
@@ -324,13 +324,15 @@ const refuseSecondFactorChange = async (
     return null;
   }
 
-  if (!(await twoFactorRequired(db))) {
+  const rule = await twoFactorRule(db);
+
+  if (!rule.required) {
     return null;
   }
 
   const [person, passkey] = await Promise.all([
     db.query.users.findFirst({
-      columns: { twoFactorEnabled: true },
+      columns: { twoFactorEnabled: true, createdAt: true },
       where: eq(users.id, session.userId),
     }),
     db.query.passkeys.findFirst({
@@ -339,6 +341,14 @@ const refuseSecondFactorChange = async (
     }),
   ]);
 
+  // Within the person's grace period only turning the app off is refused, as it is for anyone while it is required.
+  const due = person && secondFactorDueAt(rule, person.createdAt);
+  const inGrace = !!due && due.getTime() > Date.now();
+
+  if (inGrace && path !== "/two-factor/disable") {
+    return null;
+  }
+
   return secondFactorChangeRefusal({
     path,
     required: true,
@@ -346,6 +356,34 @@ const refuseSecondFactorChange = async (
     twoFactorEnabled: person?.twoFactorEnabled ?? false,
     hasPasskey: !!passkey,
   });
+};
+
+/**
+ * When a person with no second factor yet must have set one up, while their grace period runs; null for someone with
+ * an authenticator app or a passkey, when the workspace does not require one, or once the grace period is over (then
+ * the setup page itself asks). What the console's reminder shows.
+ */
+export const secondFactorSetupDue = async (
+  db: Database,
+  user: Pick<User, "id" | "createdAt" | "twoFactorEnabled">,
+  now = Date.now()
+): Promise<string | null> => {
+  if (user.twoFactorEnabled) {
+    return null;
+  }
+
+  const due = secondFactorDueAt(await twoFactorRule(db), user.createdAt);
+
+  if (!due || due.getTime() <= now) {
+    return null;
+  }
+
+  const passkey = await db.query.passkeys.findFirst({
+    columns: { id: true },
+    where: eq(passkeys.userId, user.id),
+  });
+
+  return passkey ? null : due.toISOString();
 };
 
 /** The session row's `amr` before the hook: what its maker asked for (`startSession`), or nothing. */
@@ -679,14 +717,16 @@ export const readCookie = (request: Request, name: string): string | null => {
 
 /**
  * The person behind the request's session cookie (or bearer token), while they are active, and the session's own
- * facts; null otherwise. `owesSecondFactor`: the workspace requires two-factor sign-in and the session was signed in
- * without it, so it reaches the authenticator app's setup alone (`TWO_FACTOR_SETUP_PATH`). The switch is read only
- * for a session without `mfa`.
+ * facts; null otherwise. `owesSecondFactor`: the workspace requires two-factor sign-in, the session was signed in
+ * without it and the person's grace period is over, so it reaches the authenticator app's setup alone
+ * (`TWO_FACTOR_SETUP_PATH`). `secondFactorDue`: the moment that grace period ends, while it runs, for the page to
+ * tell the person; else null. The switch is read only for a session without `mfa`.
  */
 export const getSessionState = async (
   request: Request,
   env: Env,
-  db: Database
+  db: Database,
+  now = Date.now()
 ) => {
   const auth = await authFor(env);
   const found = await auth.api.getSession({ headers: request.headers });
@@ -703,10 +743,15 @@ export const getSessionState = async (
     return null;
   }
 
-  const owesSecondFactor =
-    !signedInWithTwoFactors(found.session.amr) && (await twoFactorRequired(db));
+  const due = signedInWithTwoFactors(found.session.amr)
+    ? null
+    : secondFactorDueAt(await twoFactorRule(db), user.createdAt);
 
-  return { user, session: found.session, owesSecondFactor };
+  const owesSecondFactor = !!due && due.getTime() <= now;
+
+  const secondFactorDue = due && !owesSecondFactor ? due.toISOString() : null;
+
+  return { user, session: found.session, owesSecondFactor, secondFactorDue };
 };
 
 /**
