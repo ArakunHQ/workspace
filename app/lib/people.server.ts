@@ -13,6 +13,7 @@ import type { User } from "~/db/schema";
 import { removeAllPasskeys, resetTwoFactor, revoke } from "./auth.server";
 import { field } from "./guards";
 import { removeRecoveryAddress } from "./recovery.server";
+import { GRACE_DAYS } from "./settings";
 import type { SettingsResult } from "./settings";
 import {
   PeopleError,
@@ -46,8 +47,9 @@ export const peopleSettings = async (db: Database, env: Env, user: User) => {
 };
 
 /**
- * Require two-factor sign-in of everyone (`on`), or stop. The admin turning it on has a second factor of their own
- * first, so the switch never sends them to the setup they could have done here.
+ * Require two-factor sign-in of everyone (`on`), or stop, with `graceDays` (one of `GRACE_DAYS`) before it holds for
+ * each person. The admin turning it on has a second factor of their own first, so the switch never sends them to the
+ * setup they could have done here.
  */
 const twoFactorRequiredIntent = async (
   db: Database,
@@ -55,6 +57,11 @@ const twoFactorRequiredIntent = async (
   form: FormData
 ): Promise<SettingsResult> => {
   const on = form.get("on") === "on";
+  const graceDays = Number(form.get("graceDays") ?? 0);
+
+  if (!GRACE_DAYS.some((d) => d === graceDays)) {
+    return { error: "Pick one of the grace periods offered." };
+  }
 
   if (on && !admin.twoFactorEnabled) {
     const passkey = await db.query.passkeys.findFirst({
@@ -70,15 +77,25 @@ const twoFactorRequiredIntent = async (
     }
   }
 
-  await setTwoFactorRequired(db, admin.id, on);
+  await setTwoFactorRequired(db, admin.id, on, graceDays);
   console.log(
-    JSON.stringify({ event: "people.two-factor-required", on, by: admin.id })
+    JSON.stringify({
+      event: "people.two-factor-required",
+      on,
+      graceDays,
+      by: admin.id,
+    })
   );
 
+  if (!on) {
+    return { message: "Two-factor sign-in is no longer required." };
+  }
+
   return {
-    message: on
-      ? "Two-factor sign-in is required. Anyone who signs in with their password alone sets up an authenticator app before anything else."
-      : "Two-factor sign-in is no longer required.",
+    message:
+      graceDays === 0
+        ? "Two-factor sign-in is required. Anyone who signs in with their password alone sets up an authenticator app before anything else."
+        : `Two-factor sign-in is required. Anyone without a second factor has ${graceDays} days from when it was turned on (or from when their account was made) to set one up; after that a password sign-in leads to the setup first.`,
   };
 };
 
