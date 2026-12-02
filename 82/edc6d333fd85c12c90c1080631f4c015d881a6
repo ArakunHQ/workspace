@@ -1,0 +1,98 @@
+app/routes/_app/settings.tsx
+  s_ba054bc8d35ce0::t_da5df567d6c0df 17,56,699,799,1213-1296,1301,1306,1312-1335,1337-1394,1397-1398
+ios/WorkspaceKit/Sources/WorkspaceKit/API/ChatStream.swift
+  s_ba054bc8d35ce0::t_da5df567d6c0df 70-71,92-98
+README.md
+  s_ba054bc8d35ce0::t_da5df567d6c0df 169,264-275,353,363
+test/authenticator.ts
+  s_ba054bc8d35ce0::t_da5df567d6c0df 11
+wrangler.jsonc
+  s_ba054bc8d35ce0::t_da5df567d6c0df 3,15,19,22,30,74-76,97,104-105,116-117,125-126
+app/routes/s.sign.$token.tsx
+  s_ba054bc8d35ce0::t_da5df567d6c0df 222
+ios/WorkspaceKit/Tests/WorkspaceKitTests/WorkspaceClientTests.swift
+  s_ba054bc8d35ce0::t_da5df567d6c0df 47-76
+app/lib/api/api.server.ts
+  s_ba054bc8d35ce0::t_443a789df6293f 6,143-144,166
+  s_ba054bc8d35ce0::t_da5df567d6c0df 7-9,14,32,110,112,116-130
+  s_ba054bc8d35ce0::t_0be19abc1d01cb 131
+ios/AGENTS.md
+  s_ba054bc8d35ce0::t_da5df567d6c0df 7
+.github/workflows/mobile.yml
+  s_ba054bc8d35ce0::t_da5df567d6c0df 95
+ios/WorkspaceKit/Tests/WorkspaceKitTests/SignInTests.swift
+  s_ba054bc8d35ce0::t_da5df567d6c0df 171-193
+ios/WorkspaceKit/Sources/WorkspaceKit/Models/Common.swift
+  s_ba054bc8d35ce0::t_da5df567d6c0df 92-103
+AGENTS.md
+  s_ba054bc8d35ce0::t_3eecd07f994c93 159
+  s_ba054bc8d35ce0::t_da5df567d6c0df 16,50
+  s_ba054bc8d35ce0::t_7ee918710bdbf1 56,106-107
+app/routes/login.tsx
+  s_ba054bc8d35ce0::t_da5df567d6c0df 17,48,51-54,56
+docs/API.md
+  s_ba054bc8d35ce0::t_da5df567d6c0df 27
+ios/WorkspaceKit/Sources/WorkspaceKit/API/WorkspaceClient.swift
+  s_ba054bc8d35ce0::t_da5df567d6c0df 167-168,171,175-184,201,244,250
+app/lib/auth.server.ts
+  s_ba054bc8d35ce0::t_da5df567d6c0df 37,217-221,238-388,466-467,479,557-583,619-623,625,627,632-634,636,718-725,728-730,732,734,739,742-768,781-784,790,792,797-800,885-887,889-894,897
+app/routes/two-factor_.setup.tsx
+  s_ba054bc8d35ce0::t_da5df567d6c0df 1-103
+app/routes/s.$token.tsx
+  s_ba054bc8d35ce0::t_da5df567d6c0df 178
+.github/workflows/update.yml
+  s_ba054bc8d35ce0::t_da5df567d6c0df 1-103
+package.json
+  s_ba054bc8d35ce0::t_da5df567d6c0df 42
+app/lib/workspace-settings.server.ts
+  s_ba054bc8d35ce0::t_da5df567d6c0df 2-4,6,13-18,20-40,42-47,49,52,55,57,64,68-69,73-74,83,86,91-211
+scripts/upstream-update.mjs
+  s_ba054bc8d35ce0::t_da5df567d6c0df 1-311
+app/components/two-factor.tsx
+  s_ba054bc8d35ce0::t_da5df567d6c0df 336-345,395-404,413-414,443-453,460-464
+app/lib/sign-in.server.ts
+  s_ba054bc8d35ce0::t_da5df567d6c0df 15,19,100-118,164,209-212,242-247
+app/lib/people.server.ts
+  s_ba054bc8d35ce0::t_da5df567d6c0df 7-8,10,16,30-33,41-99,151-152,154,161,164-176
+test/account-settings.test.ts
+  s_ba054bc8d35ce0::t_da5df567d6c0df 75
+app/routes/_app/route.tsx
+  s_ba054bc8d35ce0::t_da5df567d6c0df 64,70,100,127-128,156,605,1095,1227,1242-1266
+  s_ba054bc8d35ce0::t_390602260e916d 1267-1270
+app/lib/settings.ts
+  s_ba054bc8d35ce0::t_da5df567d6c0df 22-24
+docs/SSO.md
+  s_ba054bc8d35ce0::t_da5df567d6c0df 76-77
+ios/WorkspaceKit/Sources/WorkspaceKit/API/APIError.swift
+  s_ba054bc8d35ce0::t_da5df567d6c0df 11-13,23-24,34
+.github/workflows/deploy.yml
+  s_ba054bc8d35ce0::t_da5df567d6c0df 52-55
+test/two-factor-required.test.ts
+  s_ba054bc8d35ce0::t_da5df567d6c0df 1-552
+ios/WorkspaceKit/Sources/WorkspaceKit/Auth/Authenticator.swift
+  s_ba054bc8d35ce0::t_da5df567d6c0df 47-49,70-71,81-82,135-155
+app/lib/account.server.ts
+  s_ba054bc8d35ce0::t_da5df567d6c0df 27,39,46,52-53
+GLOSSARY.md
+  s_ba054bc8d35ce0::t_52ebd82cc27624 213
+app/routeTree.gen.ts
+  s_ba054bc8d35ce0::t_bdef6d14431e83 28,132-136,272,310,353,396,434,476,513,642-648,897
+mobile/src-tauri/Cargo.lock
+  s_ba054bc8d35ce0::t_f3c66bed81e515 490,492,601
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "82edc6d333fd85c12c90c1080631f4c015d881a6",
+  "prompts": {},
+  "sessions": {
+    "s_ba054bc8d35ce0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2e505693-3afb-41f9-a842-2902468d9705",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Rik Visser <rik@rivi.software>"
+    }
+  }
+}
