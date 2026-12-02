@@ -1,0 +1,23 @@
+test/push.test.ts
+  s_ba054bc8d35ce0::t_e9ecab2295de93 431-452
+app/lib/push/push.server.ts
+  s_ba054bc8d35ce0::t_e9ecab2295de93 58-60,216,232,244-254,263-266
+docs/API.md
+  s_ba054bc8d35ce0::t_e9ecab2295de93 246
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "08448db07584148401f1a84fde7308f7c690e61f",
+  "prompts": {},
+  "sessions": {
+    "s_ba054bc8d35ce0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2e505693-3afb-41f9-a842-2902468d9705",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Rik Visser <rik@rivi.software>"
+    }
+  }
+}
