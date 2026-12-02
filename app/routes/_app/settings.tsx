@@ -53,7 +53,7 @@ import { sanitizeSignatureHtml } from "~/lib/mail/signatures";
 import { peopleIntent } from "~/lib/people.server";
 import { appContext } from "~/lib/request.server";
 import { serverFnFetch } from "~/lib/server-fn-fetch";
-import { SETTINGS_TABS, tabsFor } from "~/lib/settings";
+import { GRACE_DAYS, SETTINGS_TABS, tabsFor } from "~/lib/settings";
 import type { SettingsResult, SettingsTab } from "~/lib/settings";
 import { loadSettings } from "~/lib/settings.server";
 import { escapeHtml } from "~/lib/text";
@@ -1247,7 +1247,10 @@ const TwoFactorPolicy = ({
             alone sets up an authenticator app before they reach anything else,
             and the API and the applications that sign in through the workspace
             refuse that sign-in until they have. Nobody can turn their
-            authenticator app off while this is on.
+            authenticator app off while this is on. A grace period lets people
+            go on with their password alone for that many days, counted from
+            when this was turned on or from when their account was made, and
+            reminds them to set up a second factor meanwhile.
             {setting.updatedAt && (
               <>
                 {" "}
@@ -1256,6 +1259,20 @@ const TwoFactorPolicy = ({
               </>
             )}
           </p>
+          <label className="text-muted mt-2 flex items-center gap-2 pl-6 text-sm">
+            Grace period
+            <select
+              name="graceDays"
+              defaultValue={String(setting.graceDays)}
+              className={cx(selectClass, "h-7 text-sm")}
+            >
+              {GRACE_DAYS.map((d) => (
+                <option key={d} value={d}>
+                  {d === 0 ? "None" : `${d} days`}
+                </option>
+              ))}
+            </select>
+          </label>
           {without.length > 0 && (
             <p className="text-muted mt-1 pl-6 text-sm">
               No second factor yet: {without.map((p) => p.name).join(", ")}.
