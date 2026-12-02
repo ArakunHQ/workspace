@@ -1,0 +1,47 @@
+app/lib/sign-in.server.ts
+  s_17a50d859b6f04::t_7c099dc4e329b3 19,102,104-117,164,210,245
+app/lib/workspace-settings.server.ts
+  s_17a50d859b6f04::t_615368d1e34751 6,26-28,35-43,68-69,114-173,175-178,180,183-201,203-211
+app/routes/_app/route.tsx
+  s_17a50d859b6f04::t_48834d8b0e8549 100,127-128,156,1095,1227,1242-1253,1255-1266
+  s_17a50d859b6f04::t_762a73894a225f 64
+  s_17a50d859b6f04::t_d7cbff3edf3c57 70,1254
+  s_17a50d859b6f04::t_7e5653e397d87c 1267-1270
+app/lib/people.server.ts
+  s_17a50d859b6f04::t_0b82a43112c927 16
+  s_17a50d859b6f04::t_35a07a665be6e3 50-52,60-64,80,82-87,90-93,95-98
+app/routes/_app/settings.tsx
+  s_17a50d859b6f04::t_35a07a665be6e3 1250-1253,1262-1266,1268-1275
+  s_17a50d859b6f04::t_1ec6c67547d7dd 56,1267
+app/lib/auth.server.ts
+  s_17a50d859b6f04::t_4118ed9e718da6 327-329,335,344-350,720-723,728-729,746-748,750,754
+  s_17a50d859b6f04::t_7c099dc4e329b3 37
+  s_17a50d859b6f04::t_d7cbff3edf3c57 749,751-752
+  s_17a50d859b6f04::t_48834d8b0e8549 361-388
+  s_17a50d859b6f04::t_d21bd30f12780a 351
+test/two-factor-required.test.ts
+  s_17a50d859b6f04::t_d7cbff3edf3c57 323,330,369-375,429-437,450-453,471,478,489
+  s_17a50d859b6f04::t_2e1c79c5ceace9 332,339,376-382,385,395
+  s_17a50d859b6f04::t_8b2dd8b0dea069 16,21,24,44-45,47,50-51,311-322,324-329,331,333-338,340-368,383-384,386-394,396-428,438-449,454-470,472-477,479-488,490
+  s_17a50d859b6f04::t_125b934551617a 491-492
+AGENTS.md
+  s_17a50d859b6f04::t_2eddd106e33167 49
+app/lib/settings.ts
+  s_17a50d859b6f04::t_1ec6c67547d7dd 22-24
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "986dc0a41d32c3f7d60c950665887306b0574e3b",
+  "prompts": {},
+  "sessions": {
+    "s_17a50d859b6f04": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7d169ce9-126e-4fc3-bcbe-13831ae0a6e2",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Rik Visser <rik@rivi.software>"
+    }
+  }
+}
