@@ -1,0 +1,25 @@
+app/routes/s.$token.tsx
+  s_50b2ae01b7759e::t_7e166b760e7227 178
+app/routes/_app/route.tsx
+  s_50b2ae01b7759e::t_7e166b760e7227 599
+app/routes/s.sign.$token.tsx
+  s_50b2ae01b7759e::t_7e166b760e7227 222
+mobile/src-tauri/Cargo.lock
+  s_50b2ae01b7759e::t_2bb61668fc6adc 490,492,601
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a3e5246a588e1eb20bf8cdffdeedb17ebec91fde",
+  "prompts": {},
+  "sessions": {
+    "s_50b2ae01b7759e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "108dc748-5c93-49b5-a157-030627cefa3b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Rik Visser <rik@rivi.software>"
+    }
+  }
+}
