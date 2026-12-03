@@ -1,0 +1,527 @@
+android/app/src/main/res/drawable/ic_launcher_monochrome.xml
+  s_ba054bc8d35ce0::t_1ad5558aa8f46a 1,3-18
+  s_ba054bc8d35ce0::t_fa379ffd897384 2
+android/app/src/main/kotlin/software/rivi/workspace/features/drive/DriveMoveSheet.kt
+  s_ba054bc8d35ce0::t_48c565cd80fab3 1-149
+android/kit/src/main/kotlin/software/rivi/workspace/kit/notifications/NotificationRoute.kt
+  s_ba054bc8d35ce0::t_7d07a708141349 1-61
+android/kit/src/main/kotlin/software/rivi/workspace/kit/api/ApiError.kt
+  s_ba054bc8d35ce0::t_e2fbd71d10e29a 1-53
+android/kit/src/main/kotlin/software/rivi/workspace/kit/notifications/ReminderPlan.kt
+  s_ba054bc8d35ce0::t_7d07a708141349 1-153
+android/kit/src/main/kotlin/software/rivi/workspace/kit/models/Drive.kt
+  s_ba054bc8d35ce0::t_ada28a9e54b592 1-217
+android/app/src/main/kotlin/software/rivi/workspace/features/mail/MailComposeScreen.kt
+  s_ba054bc8d35ce0::t_9f2ba3d5ed48da 63,106
+  s_ba054bc8d35ce0::t_5f621735f12d78 1-45,47-54,56-62,64-80,82-98,101-105,107-258
+  s_ba054bc8d35ce0::t_6ac5bef70fd0ea 46,55,81,99-100
+android/app/src/main/kotlin/software/rivi/workspace/features/calendar/CalendarEventParts.kt
+  s_ba054bc8d35ce0::t_d07774e72e3509 1-76
+android/app/src/main/kotlin/software/rivi/workspace/design/components/DialogSystemBars.kt
+  s_ba054bc8d35ce0::t_9f2ba3d5ed48da 1-27
+.github/workflows/android.yml
+  s_ba054bc8d35ce0::t_6142730de64699 36-38
+  s_ba054bc8d35ce0::t_f44626f7237bfc 32
+  s_ba054bc8d35ce0::t_1dfdac060411b7 1-31,33-35,39-42
+android/app/src/main/kotlin/software/rivi/workspace/design/components/Actions.kt
+  s_ba054bc8d35ce0::t_70ffbfbae9ec0b 1-150
+android/app/src/main/kotlin/software/rivi/workspace/features/mail/MailThreadMenu.kt
+  s_ba054bc8d35ce0::t_5f621735f12d78 1-86
+android/kit/src/test/kotlin/software/rivi/workspace/kit/NotificationsTests.kt
+  s_ba054bc8d35ce0::t_117fe2940e792f 1-152
+android/kit/src/main/kotlin/software/rivi/workspace/kit/auth/TokenStore.kt
+  s_ba054bc8d35ce0::t_c5dc5ed1fd5158 1-46
+android/app/src/main/kotlin/software/rivi/workspace/design/components/ErrorBanner.kt
+  s_ba054bc8d35ce0::t_1c6a2daa3b63cf 1-55
+android/kit/src/main/kotlin/software/rivi/workspace/kit/api/Download.kt
+  s_ba054bc8d35ce0::t_295b2c1ac57329 1-86
+android/app/src/main/kotlin/software/rivi/workspace/design/components/BrandMarks.kt
+  s_ba054bc8d35ce0::t_433a50324b968a 1-150
+android/app/src/main/kotlin/software/rivi/workspace/features/mail/MailLabelPicker.kt
+  s_ba054bc8d35ce0::t_5f621735f12d78 1-200
+android/app/src/main/kotlin/software/rivi/workspace/features/mail/MailRows.kt
+  s_ba054bc8d35ce0::t_5f621735f12d78 1-104,119-215
+  s_ba054bc8d35ce0::t_0dda7ddb635183 105-118
+android/app/src/main/kotlin/software/rivi/workspace/features/mail/MailSearchBar.kt
+  s_ba054bc8d35ce0::t_5f621735f12d78 1-79
+android/app/src/main/kotlin/software/rivi/workspace/design/components/AvatarView.kt
+  s_ba054bc8d35ce0::t_d053a8fb42a104 1-62
+android/app/src/main/kotlin/software/rivi/workspace/features/mail/MailSnoozeSheet.kt
+  s_ba054bc8d35ce0::t_5f621735f12d78 1-148
+android/app/src/main/kotlin/software/rivi/workspace/app/KeystoreTokenStore.kt
+  s_ba054bc8d35ce0::t_9534657ebf6fef 1-126
+android/app/src/main/res/drawable/ic_notification.xml
+  s_ba054bc8d35ce0::t_9ca29ad0b7c422 1-14
+android/kit/src/main/kotlin/software/rivi/workspace/kit/models/Me.kt
+  s_ba054bc8d35ce0::t_3aecdee82d9e98 1-86
+android/app/src/main/kotlin/software/rivi/workspace/features/mail/MailComposeModel.kt
+  s_ba054bc8d35ce0::t_1756e4f8b7404e 50
+  s_ba054bc8d35ce0::t_6ac5bef70fd0ea 8,41-45,133,136-159,253-255
+  s_ba054bc8d35ce0::t_5f621735f12d78 1-7,9-40,46-49,51-132,134-135,160-252,256-282
+android/app/src/main/kotlin/software/rivi/workspace/features/mail/MailFolderSheet.kt
+  s_ba054bc8d35ce0::t_5f621735f12d78 1-156
+android/kit/src/main/kotlin/software/rivi/workspace/kit/models/Assistant.kt
+  s_ba054bc8d35ce0::t_19b962e0a0ce4e 1-181
+android/app/src/main/kotlin/software/rivi/workspace/features/assistant/AssistantMessageViews.kt
+  s_ba054bc8d35ce0::t_5132fbb1602eb0 1-215
+android/app/src/test/kotlin/software/rivi/workspace/features/assistant/AnswerDraftTest.kt
+  s_ba054bc8d35ce0::t_5132fbb1602eb0 1-129
+android/kit/src/main/kotlin/software/rivi/workspace/kit/models/Coding.kt
+  s_ba054bc8d35ce0::t_ada28a9e54b592 17,19-25,127-156
+  s_ba054bc8d35ce0::t_58a6d8d24dda30 1-16,18,26-126,157
+android/app/src/main/res/xml/network_security_config.xml
+  s_ba054bc8d35ce0::t_4d97bce0a68be0 1-5
+android/app/src/main/kotlin/software/rivi/workspace/features/signin/SignInModel.kt
+  s_ba054bc8d35ce0::t_1c1f501c256044 3-4,35-38,60-61,74,79,93,101,111-112
+  s_ba054bc8d35ce0::t_49e58eb5024ca0 1-2,5-34,39-59,62-73,75-78,80-92,94-100,102-110,113-138
+android/app/src/main/kotlin/software/rivi/workspace/features/assistant/AssistantLinks.kt
+  s_ba054bc8d35ce0::t_5132fbb1602eb0 1-100
+android/app/src/main/res/xml/mail_file_paths.xml
+  s_ba054bc8d35ce0::t_5f621735f12d78 1-5
+android/app/src/main/kotlin/software/rivi/workspace/app/WorkspaceRoot.kt
+  s_ba054bc8d35ce0::t_e3a23debccb01a 1-74
+android/app/src/main/kotlin/software/rivi/workspace/features/drive/DriveAddHost.kt
+  s_ba054bc8d35ce0::t_a88a42a83708ae 1-22
+  s_ba054bc8d35ce0::t_f5a14311985ee6 23-129
+android/app/src/main/kotlin/software/rivi/workspace/app/Server.kt
+  s_ba054bc8d35ce0::t_9534657ebf6fef 1-63
+android/kit/src/test/kotlin/software/rivi/workspace/kit/StubTransport.kt
+  s_ba054bc8d35ce0::t_fd27dddc3a4b02 1-77
+android/app/src/main/res/values/themes.xml
+  s_ba054bc8d35ce0::t_1ad5558aa8f46a 3-6
+  s_ba054bc8d35ce0::t_de62dc239df39b 1-2,7
+android/kit/src/test/kotlin/software/rivi/workspace/kit/SignInTests.kt
+  s_ba054bc8d35ce0::t_aee69b002fcc71 1-109,112-224
+  s_ba054bc8d35ce0::t_450adb0aa9dba5 110-111
+android/app/src/test/kotlin/software/rivi/workspace/StubTransport.kt
+  s_ba054bc8d35ce0::t_942ad9fe0a9517 1-21
+android/app/src/main/kotlin/software/rivi/workspace/features/notifications/NotificationsModel.kt
+  s_ba054bc8d35ce0::t_2d72ca7d1af30b 1-160
+android/app/src/main/kotlin/software/rivi/workspace/features/calendar/CalendarRootScreen.kt
+  s_ba054bc8d35ce0::t_a88a42a83708ae 1-41
+  s_ba054bc8d35ce0::t_7341a80f8cfddb 42-198
+android/app/src/main/kotlin/software/rivi/workspace/design/Theme.kt
+  s_ba054bc8d35ce0::t_9bee4188ba935d 173-174
+  s_ba054bc8d35ce0::t_1ad5558aa8f46a 1-172,175-205
+android/app/src/main/res/xml/file_paths.xml
+  s_ba054bc8d35ce0::t_c2d0d2475acf81 1-6
+android/kit/src/main/kotlin/software/rivi/workspace/kit/api/WorkspaceClient.kt
+  s_ba054bc8d35ce0::t_295b2c1ac57329 3,6-7,98-117,206-222
+  s_ba054bc8d35ce0::t_88be752543ae77 1-2,4-5,8-34,36-97,118-205,223-269
+  s_ba054bc8d35ce0::t_2669b8b54cdaaf 35
+android/kit/src/main/kotlin/software/rivi/workspace/kit/api/endpoints/MeAPI.kt
+  s_ba054bc8d35ce0::t_71c098414f77c7 1-7
+android/kit/src/main/kotlin/software/rivi/workspace/kit/api/endpoints/CalendarAPI.kt
+  s_ba054bc8d35ce0::t_25088a71daa371 1-33
+android/app/src/debug/res/xml/network_security_config.xml
+  s_ba054bc8d35ce0::t_4d97bce0a68be0 1-15
+android/app/src/test/kotlin/software/rivi/workspace/features/assistant/AssistantChatModelTest.kt
+  s_ba054bc8d35ce0::t_5132fbb1602eb0 1-202
+android/kit/src/main/kotlin/software/rivi/workspace/kit/api/UrlConnectionTransport.kt
+  s_ba054bc8d35ce0::t_e2fbd71d10e29a 10,55
+  s_ba054bc8d35ce0::t_474fac4cdd76e7 8,20-22,45-47
+  s_ba054bc8d35ce0::t_f7985596bb02d2 1-7,9,11-19,23-44,48-54,56-103
+android/app/src/main/kotlin/software/rivi/workspace/app/MainScreenState.kt
+  s_ba054bc8d35ce0::t_cd21ce04458455 1-80
+android/app/src/main/kotlin/software/rivi/workspace/features/mail/MailComposeFiles.kt
+  s_ba054bc8d35ce0::t_5f621735f12d78 1-48
+android/kit/src/main/kotlin/software/rivi/workspace/kit/api/endpoints/DriveAPI.kt
+  s_ba054bc8d35ce0::t_25088a71daa371 1-102
+android/app/src/main/res/values-night/colors.xml
+  s_ba054bc8d35ce0::t_8e63d54473f7f8 4-5
+  s_ba054bc8d35ce0::t_1ad5558aa8f46a 1-3,6
+android/app/src/main/kotlin/software/rivi/workspace/features/mail/MailHtmlView.kt
+  s_ba054bc8d35ce0::t_dc1822b29d4f55 73,92
+  s_ba054bc8d35ce0::t_5f621735f12d78 1-72,74-91,93-177
+android/app/src/main/kotlin/software/rivi/workspace/app/CreateFlows.kt
+  s_ba054bc8d35ce0::t_cd21ce04458455 59-63
+  s_ba054bc8d35ce0::t_c59141e64c197c 1-58,64-100
+android/app/src/main/kotlin/software/rivi/workspace/features/mail/MailAttachments.kt
+  s_ba054bc8d35ce0::t_5f621735f12d78 1-111
+android/app/src/main/kotlin/software/rivi/workspace/features/mail/MailThreadModel.kt
+  s_ba054bc8d35ce0::t_5f621735f12d78 1-144
+android/app/src/test/kotlin/software/rivi/workspace/features/mail/MailModelTest.kt
+  s_ba054bc8d35ce0::t_c894bac7555d9a 1-144,146-208
+  s_ba054bc8d35ce0::t_1756e4f8b7404e 145
+android/app/src/main/kotlin/software/rivi/workspace/features/mail/MailThreadScreen.kt
+  s_ba054bc8d35ce0::t_3dff2680b79d6c 62
+  s_ba054bc8d35ce0::t_5f621735f12d78 1-55,57-61,63-172,178-282
+  s_ba054bc8d35ce0::t_825e9f64995666 56,173-177
+android/kit/src/main/kotlin/software/rivi/workspace/kit/models/Wire.kt
+  s_ba054bc8d35ce0::t_8d33f920e6de37 1-71
+android/kit/src/test/kotlin/software/rivi/workspace/kit/UrlConnectionTransportTests.kt
+  s_ba054bc8d35ce0::t_474fac4cdd76e7 99-103,114,116
+  s_ba054bc8d35ce0::t_fbdb966690e198 55
+  s_ba054bc8d35ce0::t_593b7f9433a2c4 1-54,56-98,104-113,115,117-120
+android/app/build.gradle.kts
+  s_ba054bc8d35ce0::t_5bd9d2855469d5 23
+  s_ba054bc8d35ce0::t_f19a49711a8a7e 11,19,38,43,47-49
+  s_ba054bc8d35ce0::t_4d97bce0a68be0 22,24-34
+  s_ba054bc8d35ce0::t_1268f59e06b735 1-10,12-18,20-21,35-37,39-42,44-46,50-72
+android/app/src/main/kotlin/software/rivi/workspace/app/AppModel.kt
+  s_ba054bc8d35ce0::t_b3441e36475e4e 1-208
+android/app/src/main/kotlin/software/rivi/workspace/app/Locals.kt
+  s_ba054bc8d35ce0::t_b3441e36475e4e 1-19
+android/app/src/main/kotlin/software/rivi/workspace/app/MainActivity.kt
+  s_ba054bc8d35ce0::t_e3a23debccb01a 1-44
+android/app/src/main/kotlin/software/rivi/workspace/app/CreateKind.kt
+  s_ba054bc8d35ce0::t_c59141e64c197c 1-44
+android/AGENTS.md
+  s_ba054bc8d35ce0::t_344664b2e7699b 12,32-34
+  s_ba054bc8d35ce0::t_5cde98f08fd927 8,10-11,13-19,29-31,35-36
+  s_ba054bc8d35ce0::t_7a941b001931c7 1-7,9,20-28,37-40
+android/app/src/main/kotlin/software/rivi/workspace/features/assistant/AssistantChatModel.kt
+  s_ba054bc8d35ce0::t_5132fbb1602eb0 1-159
+android/app/src/main/kotlin/software/rivi/workspace/app/ReloadWhileOpen.kt
+  s_ba054bc8d35ce0::t_c0854067b4193f 1-5,7,10-31,35-36,38-44
+  s_ba054bc8d35ce0::t_0b3ca01adf6b25 6,8-9,32-34,37
+android/app/src/main/kotlin/software/rivi/workspace/features/mail/MailMessageCard.kt
+  s_ba054bc8d35ce0::t_5f621735f12d78 1-272
+android/app/src/main/kotlin/software/rivi/workspace/app/CreateButton.kt
+  s_ba054bc8d35ce0::t_ee4e503b0f7c3b 1-62
+android/app/src/main/kotlin/software/rivi/workspace/features/mail/MailRootScreen.kt
+  s_ba054bc8d35ce0::t_5f621735f12d78 3-18,20-23,25-31,33-36,40-41,43-46,48-53,59-62,64-65,69-79,84-98,101-105,109-126,132-238,240-302
+  s_ba054bc8d35ce0::t_825e9f64995666 127-131,239
+  s_ba054bc8d35ce0::t_a88a42a83708ae 1-2,19,24,32,37-39,42,47,54-58,63,66-68,80-83,99-100,106-108,303-304
+android/app/src/main/kotlin/software/rivi/workspace/features/mail/MailSnooze.kt
+  s_ba054bc8d35ce0::t_5f621735f12d78 1-74
+android/app/src/main/res/values-night/themes.xml
+  s_ba054bc8d35ce0::t_1ad5558aa8f46a 1-6
+android/app/src/main/kotlin/software/rivi/workspace/features/signin/SignInScreen.kt
+  s_ba054bc8d35ce0::t_d3c04b9bfe84cd 1-157
+android/app/src/main/kotlin/software/rivi/workspace/design/components/LoadState.kt
+  s_ba054bc8d35ce0::t_e91936ef1c0ba5 1-59
+android/app/src/main/kotlin/software/rivi/workspace/design/components/PersonChip.kt
+  s_ba054bc8d35ce0::t_d053a8fb42a104 1-39
+android/app/src/main/kotlin/software/rivi/workspace/features/calendar/PlannerChips.kt
+  s_ba054bc8d35ce0::t_75b49125845008 1-209
+android/kit/src/test/kotlin/software/rivi/workspace/kit/EncodingTests.kt
+  s_ba054bc8d35ce0::t_c74592261eda12 1-79
+android/app/src/main/kotlin/software/rivi/workspace/features/assistant/AssistantListScreen.kt
+  s_ba054bc8d35ce0::t_52092cf1f17be3 161-168
+  s_ba054bc8d35ce0::t_5132fbb1602eb0 1-61,63-149,151-160,169-205
+  s_ba054bc8d35ce0::t_457d259d60f23c 150
+  s_ba054bc8d35ce0::t_3dff2680b79d6c 62
+android/kit/src/main/kotlin/software/rivi/workspace/kit/api/endpoints/AssistantAPI.kt
+  s_ba054bc8d35ce0::t_25088a71daa371 1-33
+android/app/src/main/res/drawable/ic_launcher_foreground.xml
+  s_ba054bc8d35ce0::t_1ad5558aa8f46a 1-18
+android/kit/src/main/kotlin/software/rivi/workspace/kit/models/Mail.kt
+  s_ba054bc8d35ce0::t_b87dc3f872ae04 1-291
+android/app/src/main/kotlin/software/rivi/workspace/features/signin/SignInFields.kt
+  s_ba054bc8d35ce0::t_d3c04b9bfe84cd 1-4,8-12,14-36,38-47,49-50,52-54,56-57,59-61,63-64,66-67,69-71,74-75,77-85,87-96,107-108,110-111,113-114,116-118
+  s_ba054bc8d35ce0::t_1c1f501c256044 5-7,13,37,48,51,55,58,62,65,68,72-73,76,86,97-106,109,112,115
+android/app/src/main/kotlin/software/rivi/workspace/features/assistant/AssistantModel.kt
+  s_ba054bc8d35ce0::t_5132fbb1602eb0 1-84
+android/app/src/main/kotlin/software/rivi/workspace/features/drive/DriveRowMenu.kt
+  s_ba054bc8d35ce0::t_457d259d60f23c 1-32,34-116
+  s_ba054bc8d35ce0::t_3dff2680b79d6c 33
+android/app/src/main/kotlin/software/rivi/workspace/design/components/Motion.kt
+  s_ba054bc8d35ce0::t_433a50324b968a 1-18
+android/kit/src/main/kotlin/software/rivi/workspace/kit/api/ChatStream.kt
+  s_ba054bc8d35ce0::t_71c098414f77c7 108-109
+  s_ba054bc8d35ce0::t_95492579ddc7fb 1-107,110-113
+android/app/src/main/kotlin/software/rivi/workspace/features/mail/MailViews.kt
+  s_ba054bc8d35ce0::t_5f621735f12d78 1-196
+android/app/src/main/kotlin/software/rivi/workspace/features/drive/DriveNodeSections.kt
+  s_ba054bc8d35ce0::t_232efa76946555 140
+  s_ba054bc8d35ce0::t_60812e78ee9629 64
+  s_ba054bc8d35ce0::t_d74ec084b9b40d 1-63,65-139,141-201
+android/CLAUDE.md
+  s_ba054bc8d35ce0::t_7a941b001931c7 1-3
+.github/dependabot.yml
+  s_ba054bc8d35ce0::t_6142730de64699 35-47
+  s_ba054bc8d35ce0::t_fe10ca8c43a7d9 1-3
+android/kit/src/test/kotlin/software/rivi/workspace/kit/Samples.kt
+  s_ba054bc8d35ce0::t_fd27dddc3a4b02 1-144
+android/app/src/test/kotlin/software/rivi/workspace/ComponentsTest.kt
+  s_ba054bc8d35ce0::t_22c196828aed57 56
+  s_ba054bc8d35ce0::t_942ad9fe0a9517 1-55,57-83
+android/app/src/main/kotlin/software/rivi/workspace/app/AppTab.kt
+  s_ba054bc8d35ce0::t_c0854067b4193f 1-20
+android/app/src/main/kotlin/software/rivi/workspace/design/components/LoadStateView.kt
+  s_ba054bc8d35ce0::t_1c6a2daa3b63cf 1-49
+android/app/src/main/kotlin/software/rivi/workspace/features/assistant/AssistantInline.kt
+  s_ba054bc8d35ce0::t_5132fbb1602eb0 1-355
+android/app/src/main/kotlin/software/rivi/workspace/design/components/RowSwipe.kt
+  s_ba054bc8d35ce0::t_457d259d60f23c 1-20
+android/app/src/test/kotlin/software/rivi/workspace/features/assistant/AssistantLinksTest.kt
+  s_ba054bc8d35ce0::t_5132fbb1602eb0 1-63
+android/app/src/test/kotlin/software/rivi/workspace/CreateKindTest.kt
+  s_ba054bc8d35ce0::t_942ad9fe0a9517 1-50
+android/app/src/test/kotlin/software/rivi/workspace/features/calendar/EditorModelsTest.kt
+  s_ba054bc8d35ce0::t_1756e4f8b7404e 34,49,60,69,81,85
+  s_ba054bc8d35ce0::t_c564baf543d22c 1-33,35-48,50-59,61-68,70-80,82-84,86-101
+android/app/src/main/kotlin/software/rivi/workspace/features/assistant/AssistantMarkdownText.kt
+  s_ba054bc8d35ce0::t_5132fbb1602eb0 1-151
+android/kit/src/main/kotlin/software/rivi/workspace/kit/models/Common.kt
+  s_ba054bc8d35ce0::t_8d33f920e6de37 1-90
+android/app/src/main/AndroidManifest.xml
+  s_ba054bc8d35ce0::t_5f621735f12d78 49-59
+  s_ba054bc8d35ce0::t_1ad5558aa8f46a 12
+  s_ba054bc8d35ce0::t_4d97bce0a68be0 5-7,14-38
+  s_ba054bc8d35ce0::t_c2d0d2475acf81 39-48
+  s_ba054bc8d35ce0::t_00a710ef20e864 11
+  s_ba054bc8d35ce0::t_93016fd85b2fa6 1-4,8-10,13,60-61
+android/app/src/main/kotlin/software/rivi/workspace/features/notifications/ReminderScheduler.kt
+  s_ba054bc8d35ce0::t_49f43fc6e957c8 1-108
+android/app/src/main/kotlin/software/rivi/workspace/features/calendar/EventEditorSections.kt
+  s_ba054bc8d35ce0::t_e1a048b31a646f 1-145
+android/app/src/main/kotlin/software/rivi/workspace/features/drive/DriveRootScreen.kt
+  s_ba054bc8d35ce0::t_a88a42a83708ae 1-28,32
+  s_ba054bc8d35ce0::t_c7cd4345631fe9 29-31,33-47
+android/app/src/main/kotlin/software/rivi/workspace/app/TabScaffold.kt
+  s_ba054bc8d35ce0::t_ee4e503b0f7c3b 1-93
+android/app/src/main/kotlin/software/rivi/workspace/features/tasks/TasksRootScreen.kt
+  s_ba054bc8d35ce0::t_a88a42a83708ae 1-29
+  s_ba054bc8d35ce0::t_8dbfdc4c20089f 30-180
+android/app/src/main/res/xml/data_extraction_rules.xml
+  s_ba054bc8d35ce0::t_00a710ef20e864 1-21
+android/app/src/main/kotlin/software/rivi/workspace/features/mail/MailThreadFacts.kt
+  s_ba054bc8d35ce0::t_5f621735f12d78 1-72
+android/app/src/main/kotlin/software/rivi/workspace/app/MainScreen.kt
+  s_ba054bc8d35ce0::t_e7f661fe725494 1-2,4-24,26-81,86-153,156-160
+  s_ba054bc8d35ce0::t_2c57d360f43d13 3,82-85
+  s_ba054bc8d35ce0::t_b855c75ec51470 25,154-155
+android/app/src/main/kotlin/software/rivi/workspace/features/notifications/NotificationSettingsSection.kt
+  s_ba054bc8d35ce0::t_d9462abb744466 1-29,31,33-53,55-128,130-162
+  s_ba054bc8d35ce0::t_3de8712e65f0ca 30,32,54,129
+android/app/src/test/kotlin/software/rivi/workspace/features/assistant/MarkdownInlineTest.kt
+  s_ba054bc8d35ce0::t_5132fbb1602eb0 1-126
+android/kit/build.gradle.kts
+  s_ba054bc8d35ce0::t_f19a49711a8a7e 6,8-19,26
+  s_ba054bc8d35ce0::t_e2b44c12792109 1-5,7,20-25
+android/app/src/main/kotlin/software/rivi/workspace/features/calendar/EventEditorModel.kt
+  s_ba054bc8d35ce0::t_1756e4f8b7404e 31-32
+  s_ba054bc8d35ce0::t_d463754ac8a753 1-30,33-143
+android/app/src/main/kotlin/software/rivi/workspace/features/mail/MailPicker.kt
+  s_ba054bc8d35ce0::t_5f621735f12d78 1-10,12,14-41,50-70
+  s_ba054bc8d35ce0::t_f62dfc686b80b9 11,13,42-49
+android/app/src/main/kotlin/software/rivi/workspace/design/components/RelativeDateText.kt
+  s_ba054bc8d35ce0::t_d053a8fb42a104 1-47,49-56,58-67
+  s_ba054bc8d35ce0::t_611d0b8c22cb57 57
+  s_ba054bc8d35ce0::t_47cedcbee79323 48
+android/app/src/main/kotlin/software/rivi/workspace/features/settings/SettingsScreen.kt
+  s_ba054bc8d35ce0::t_9a91b362fe696d 1-45,47-105,107-140,144-187
+  s_ba054bc8d35ce0::t_61b440fa9b1425 46,106,141-143
+android/kit/src/main/kotlin/software/rivi/workspace/kit/auth/Authenticator.kt
+  s_ba054bc8d35ce0::t_bfe39717a4ca21 148-151
+  s_ba054bc8d35ce0::t_450adb0aa9dba5 152
+  s_ba054bc8d35ce0::t_00f43f785637a8 1-147,153-292
+android/app/src/main/kotlin/software/rivi/workspace/features/tasks/TaskRowViews.kt
+  s_ba054bc8d35ce0::t_3dff2680b79d6c 39
+  s_ba054bc8d35ce0::t_52092cf1f17be3 66-73
+  s_ba054bc8d35ce0::t_457d259d60f23c 1-38,40-65,74-196
+android/app/src/main/kotlin/software/rivi/workspace/features/tasks/TaskEditorModel.kt
+  s_ba054bc8d35ce0::t_d463754ac8a753 1-68,70-156
+  s_ba054bc8d35ce0::t_1756e4f8b7404e 69
+android/app/src/main/kotlin/software/rivi/workspace/features/assistant/AssistantMarkdown.kt
+  s_ba054bc8d35ce0::t_5132fbb1602eb0 1-170
+android/kit/src/main/kotlin/software/rivi/workspace/kit/auth/WorkspaceAddress.kt
+  s_ba054bc8d35ce0::t_c5dc5ed1fd5158 1-118
+android/README.md
+  s_ba054bc8d35ce0::t_5cde98f08fd927 1-37,39-46
+  s_ba054bc8d35ce0::t_5bd9d2855469d5 38
+android/app/src/main/kotlin/software/rivi/workspace/features/tasks/TaskEditScreen.kt
+  s_ba054bc8d35ce0::t_d463754ac8a753 1-33
+android/app/src/main/kotlin/software/rivi/workspace/features/settings/SettingsRows.kt
+  s_ba054bc8d35ce0::t_abd9b3792c7632 12-13,19,54-56
+  s_ba054bc8d35ce0::t_63717123ac3549 1-11,14-18,20-53,57-64,66-71,73-86,89-91,94-95,97-102,104
+  s_ba054bc8d35ce0::t_1c1f501c256044 65,72,87-88,92-93,96,103
+android/app/src/main/kotlin/software/rivi/workspace/app/FullScreenSheet.kt
+  s_ba054bc8d35ce0::t_e7f661fe725494 13,56
+  s_ba054bc8d35ce0::t_ee4e503b0f7c3b 1-12,14-55,57
+android/app/src/test/kotlin/software/rivi/workspace/features/assistant/AssistantModelTest.kt
+  s_ba054bc8d35ce0::t_5132fbb1602eb0 1-71
+android/app/src/main/kotlin/software/rivi/workspace/features/calendar/EventEditorHost.kt
+  s_ba054bc8d35ce0::t_a88a42a83708ae 1-3,14-17,20-22,40
+  s_ba054bc8d35ce0::t_1756e4f8b7404e 25
+  s_ba054bc8d35ce0::t_d463754ac8a753 4-13,18-19,23-24,26-39
+android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
+  s_ba054bc8d35ce0::t_1ad5558aa8f46a 1-6
+android/app/src/main/kotlin/software/rivi/workspace/features/notifications/ReminderReceiver.kt
+  s_ba054bc8d35ce0::t_49f43fc6e957c8 1-94
+android/app/src/main/kotlin/software/rivi/workspace/features/assistant/AssistantChatScreen.kt
+  s_ba054bc8d35ce0::t_5132fbb1602eb0 1-203
+android/app/proguard-rules.pro
+  s_ba054bc8d35ce0::t_4d97bce0a68be0 1-22
+android/kit/src/test/kotlin/software/rivi/workspace/kit/DecodingTests.kt
+  s_ba054bc8d35ce0::t_c74592261eda12 1-184
+android/app/src/main/kotlin/software/rivi/workspace/features/tasks/TaskEditorHost.kt
+  s_ba054bc8d35ce0::t_d463754ac8a753 4-13,16-17,21-37
+  s_ba054bc8d35ce0::t_a88a42a83708ae 1-3,14-15,18-20,38
+android/app/src/main/kotlin/software/rivi/workspace/features/mail/MailRecipientField.kt
+  s_ba054bc8d35ce0::t_5f621735f12d78 1-127
+android/kit/src/main/kotlin/software/rivi/workspace/kit/models/MailCompose.kt
+  s_ba054bc8d35ce0::t_29f8d06a59a390 1-151
+android/app/src/main/kotlin/software/rivi/workspace/features/mail/MailAttachmentPreview.kt
+  s_ba054bc8d35ce0::t_9f2ba3d5ed48da 62
+  s_ba054bc8d35ce0::t_5f621735f12d78 1-42,44-61,63-131
+  s_ba054bc8d35ce0::t_dfe2767bd50cbb 43
+android/app/src/main/kotlin/software/rivi/workspace/design/components/EmptyState.kt
+  s_ba054bc8d35ce0::t_1c6a2daa3b63cf 1-50
+android/kit/src/main/kotlin/software/rivi/workspace/kit/models/ChatEvent.kt
+  s_ba054bc8d35ce0::t_19b962e0a0ce4e 1-70
+android/kit/src/test/kotlin/software/rivi/workspace/kit/ChatStreamTests.kt
+  s_ba054bc8d35ce0::t_155d1e7ef1aedb 1-57,61-174
+  s_ba054bc8d35ce0::t_aee69b002fcc71 58-60
+android/app/src/test/kotlin/software/rivi/workspace/features/assistant/AssistantMarkdownTest.kt
+  s_ba054bc8d35ce0::t_5132fbb1602eb0 1-83
+android/app/src/main/kotlin/software/rivi/workspace/features/calendar/CalendarEditScreen.kt
+  s_ba054bc8d35ce0::t_d463754ac8a753 1-19,21-42
+  s_ba054bc8d35ce0::t_1756e4f8b7404e 20
+android/kit/src/test/kotlin/software/rivi/workspace/kit/WorkspaceClientTests.kt
+  s_ba054bc8d35ce0::t_117fe2940e792f 1-266
+android/app/src/main/kotlin/software/rivi/workspace/features/mail/MailSelectionBar.kt
+  s_ba054bc8d35ce0::t_5f621735f12d78 1-73
+android/app/src/main/kotlin/software/rivi/workspace/features/mail/MailList.kt
+  s_ba054bc8d35ce0::t_3dff2680b79d6c 46
+  s_ba054bc8d35ce0::t_5f621735f12d78 1-45,47-154,156-206
+  s_ba054bc8d35ce0::t_457d259d60f23c 155
+android/kit/src/main/kotlin/software/rivi/workspace/kit/models/Calendar.kt
+  s_ba054bc8d35ce0::t_a6eb99126abd0c 1-144
+android/app/src/main/kotlin/software/rivi/workspace/features/mail/MailComposeHost.kt
+  s_ba054bc8d35ce0::t_5f621735f12d78 4,13
+  s_ba054bc8d35ce0::t_a88a42a83708ae 1-3,5-12,14
+android/kit/src/main/kotlin/software/rivi/workspace/kit/api/endpoints/TasksAPI.kt
+  s_ba054bc8d35ce0::t_25088a71daa371 1-40
+android/kit/src/main/kotlin/software/rivi/workspace/kit/models/Tasks.kt
+  s_ba054bc8d35ce0::t_a6eb99126abd0c 1-172
+android/kit/src/main/kotlin/software/rivi/workspace/kit/api/HttpTransport.kt
+  s_ba054bc8d35ce0::t_e2fbd71d10e29a 5-6,66
+  s_ba054bc8d35ce0::t_f7985596bb02d2 1-4,7-65,67-77
+android/app/src/main/kotlin/software/rivi/workspace/app/ChangeSignal.kt
+  s_ba054bc8d35ce0::t_c0854067b4193f 1-55
+android/app/src/test/kotlin/software/rivi/workspace/KeystoreTokenStoreTest.kt
+  s_ba054bc8d35ce0::t_942ad9fe0a9517 1-65
+android/app/src/main/kotlin/software/rivi/workspace/features/assistant/AssistantTranscript.kt
+  s_ba054bc8d35ce0::t_5132fbb1602eb0 1-146
+android/app/src/main/kotlin/software/rivi/workspace/features/mail/MailModel.kt
+  s_ba054bc8d35ce0::t_5f621735f12d78 1-344
+android/app/src/main/res/values/colors.xml
+  s_ba054bc8d35ce0::t_1ad5558aa8f46a 1-6,9
+  s_ba054bc8d35ce0::t_8e63d54473f7f8 7-8
+android/app/src/test/kotlin/software/rivi/workspace/SignInModelTest.kt
+  s_ba054bc8d35ce0::t_942ad9fe0a9517 1-124
+android/app/src/main/kotlin/software/rivi/workspace/features/assistant/AssistantRootScreen.kt
+  s_ba054bc8d35ce0::t_5132fbb1602eb0 3-6,8-14,16-23,25-27,31-53,55
+  s_ba054bc8d35ce0::t_a88a42a83708ae 1-2,7,15,24,28-30,54,56-57
+android/kit/src/main/kotlin/software/rivi/workspace/kit/api/endpoints/MailAPI.kt
+  s_ba054bc8d35ce0::t_71c098414f77c7 1-124
+android/.gitignore
+  s_ba054bc8d35ce0::t_5a9600726d9535 1-9
+android/app/src/main/kotlin/software/rivi/workspace/features/calendar/CalendarAgenda.kt
+  s_ba054bc8d35ce0::t_25694b0237c23b 1-214
+android/app/src/main/kotlin/software/rivi/workspace/features/calendar/CalendarEventScreen.kt
+  s_ba054bc8d35ce0::t_82bf5726dca4ae 1-226
+android/app/src/main/kotlin/software/rivi/workspace/features/calendar/CalendarModel.kt
+  s_ba054bc8d35ce0::t_96d615cc779f11 1-231
+android/app/src/main/kotlin/software/rivi/workspace/features/calendar/CalendarMonthGrid.kt
+  s_ba054bc8d35ce0::t_60c85416a13dd1 1-236
+android/app/src/main/kotlin/software/rivi/workspace/features/calendar/EventDraft.kt
+  s_ba054bc8d35ce0::t_4f2213b00fbcae 1-126
+android/app/src/main/kotlin/software/rivi/workspace/features/calendar/EventEditorScreen.kt
+  s_ba054bc8d35ce0::t_61f8214f77de2a 1-201
+android/app/src/main/kotlin/software/rivi/workspace/features/calendar/PlannerDates.kt
+  s_ba054bc8d35ce0::t_d61db09d933c16 1-129
+android/app/src/main/kotlin/software/rivi/workspace/features/calendar/PlannerFormat.kt
+  s_ba054bc8d35ce0::t_ce5ae939704f9a 1-121
+android/app/src/main/kotlin/software/rivi/workspace/features/calendar/PlannerItems.kt
+  s_ba054bc8d35ce0::t_2aa57793324ff8 1-83
+android/app/src/main/kotlin/software/rivi/workspace/features/calendar/PlannerPickers.kt
+  s_ba054bc8d35ce0::t_a0a2bf9eebb20b 1-145
+android/app/src/main/kotlin/software/rivi/workspace/features/drive/DriveDialogs.kt
+  s_ba054bc8d35ce0::t_acfa1672d3dd9e 1-103
+android/app/src/main/kotlin/software/rivi/workspace/features/drive/DriveFiles.kt
+  s_ba054bc8d35ce0::t_23d048092a3f61 1-116
+android/app/src/main/kotlin/software/rivi/workspace/features/drive/DriveImageViewer.kt
+  s_ba054bc8d35ce0::t_84d8f172483618 1-118
+android/app/src/main/kotlin/software/rivi/workspace/features/drive/DriveKinds.kt
+  s_ba054bc8d35ce0::t_4b4fdc32e16893 1-131
+android/app/src/main/kotlin/software/rivi/workspace/features/drive/DriveListContent.kt
+  s_ba054bc8d35ce0::t_9e38ca325c3c4d 1-136
+android/app/src/main/kotlin/software/rivi/workspace/features/drive/DriveListingScreen.kt
+  s_ba054bc8d35ce0::t_300ff55cdcb2a0 1-228
+android/app/src/main/kotlin/software/rivi/workspace/features/drive/DriveModel.kt
+  s_ba054bc8d35ce0::t_0b3d7cc6cf5ec7 1-290
+android/app/src/main/kotlin/software/rivi/workspace/features/drive/DriveNodeModel.kt
+  s_ba054bc8d35ce0::t_7c19f7a856150d 1-234
+android/app/src/main/kotlin/software/rivi/workspace/features/drive/DriveNodeScreen.kt
+  s_ba054bc8d35ce0::t_995999672e0ed7 1-265
+android/app/src/main/kotlin/software/rivi/workspace/features/drive/DrivePicks.kt
+  s_ba054bc8d35ce0::t_fbdd59359c24b0 1-98
+android/app/src/main/kotlin/software/rivi/workspace/features/drive/DriveRows.kt
+  s_ba054bc8d35ce0::t_f2d4c231ec041b 1-179
+android/app/src/main/kotlin/software/rivi/workspace/features/drive/DriveTiles.kt
+  s_ba054bc8d35ce0::t_fdf823ac7f3ec8 1-117
+android/app/src/main/kotlin/software/rivi/workspace/features/drive/DriveTopBars.kt
+  s_ba054bc8d35ce0::t_ce3bad28562936 1-304
+android/app/src/main/kotlin/software/rivi/workspace/features/drive/DriveUploadSender.kt
+  s_ba054bc8d35ce0::t_26199c3d38a5db 1-97
+android/app/src/main/kotlin/software/rivi/workspace/features/drive/DriveUploadViews.kt
+  s_ba054bc8d35ce0::t_608de0afe95dc3 1-119
+android/app/src/main/kotlin/software/rivi/workspace/features/drive/DriveUploads.kt
+  s_ba054bc8d35ce0::t_b524d5f6b89921 1-124
+android/app/src/main/kotlin/software/rivi/workspace/features/tasks/OpenOutside.kt
+  s_ba054bc8d35ce0::t_2108e4f6c32420 1-27
+android/app/src/main/kotlin/software/rivi/workspace/features/tasks/TaskEditorScreen.kt
+  s_ba054bc8d35ce0::t_95637f34e8bcd6 1-198
+android/app/src/main/kotlin/software/rivi/workspace/features/tasks/TasksModel.kt
+  s_ba054bc8d35ce0::t_fc01e6b18f4c88 1-200
+android/app/src/main/kotlin/software/rivi/workspace/features/tasks/TasksSections.kt
+  s_ba054bc8d35ce0::t_cc8b8a58037f81 1-106
+android/app/src/test/kotlin/software/rivi/workspace/features/calendar/CalendarModelTest.kt
+  s_ba054bc8d35ce0::t_baf22feb42e2ad 1-99
+android/app/src/test/kotlin/software/rivi/workspace/features/calendar/EventDraftTest.kt
+  s_ba054bc8d35ce0::t_092c21c5aed22a 1-82
+android/app/src/test/kotlin/software/rivi/workspace/features/calendar/PlannerDatesTest.kt
+  s_ba054bc8d35ce0::t_0b6d087b7fab93 1-122
+android/app/src/test/kotlin/software/rivi/workspace/features/calendar/PlannerItemsTest.kt
+  s_ba054bc8d35ce0::t_b0dc1c69fcd485 1-48
+android/app/src/test/kotlin/software/rivi/workspace/features/calendar/PlannerSamples.kt
+  s_ba054bc8d35ce0::t_b2b50aa131eb2e 1-82
+android/app/src/test/kotlin/software/rivi/workspace/features/drive/DriveKindsTest.kt
+  s_ba054bc8d35ce0::t_51a9a1601cd107 1-57
+android/app/src/test/kotlin/software/rivi/workspace/features/drive/DriveModelTest.kt
+  s_ba054bc8d35ce0::t_601bbbbeedb630 1-150
+android/app/src/test/kotlin/software/rivi/workspace/features/drive/DriveSamples.kt
+  s_ba054bc8d35ce0::t_2a1209583d107f 1-26
+android/app/src/test/kotlin/software/rivi/workspace/features/drive/DriveUploadSenderTest.kt
+  s_ba054bc8d35ce0::t_e132a62285c6e0 1-101
+android/app/src/test/kotlin/software/rivi/workspace/features/mail/MailRulesTest.kt
+  s_ba054bc8d35ce0::t_f80ebe87cec34f 1-152
+android/app/src/test/kotlin/software/rivi/workspace/features/tasks/TasksModelTest.kt
+  s_ba054bc8d35ce0::t_d2300841764013 1-145
+android/build.gradle.kts
+  s_ba054bc8d35ce0::t_663838f72fd881 1-6
+android/gradle.properties
+  s_ba054bc8d35ce0::t_55ed07d263e1fa 1-5
+android/gradle/libs.versions.toml
+  s_ba054bc8d35ce0::t_39e6d37c81d647 1-42
+android/gradle/wrapper/gradle-wrapper.properties
+  s_ba054bc8d35ce0::t_7b043703aa6bcf 1-9
+android/gradlew
+  s_ba054bc8d35ce0::t_011c5ea7f98952 1-248
+android/gradlew.bat
+  s_ba054bc8d35ce0::t_f36bcdc26fdf72 1-112
+android/kit/src/main/kotlin/software/rivi/workspace/kit/Kit.kt
+  s_ba054bc8d35ce0::t_d746ac55a2f988 1-4
+android/settings.gradle.kts
+  s_ba054bc8d35ce0::t_18a73a89e9b793 1-19
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "8c405b2a1a78821add7857a0c16cd85bd2a2b766",
+  "prompts": {},
+  "sessions": {
+    "s_ba054bc8d35ce0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2e505693-3afb-41f9-a842-2902468d9705",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Rik Visser <rik@rivi.software>"
+    }
+  }
+}
