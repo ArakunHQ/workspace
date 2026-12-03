@@ -1,0 +1,109 @@
+README.md
+  s_ba054bc8d35ce0::t_368479af81d197 319-322
+pnpm-workspace.yaml
+  s_ba054bc8d35ce0::t_e798bb774c6639 1
+  s_ba054bc8d35ce0::t_368479af81d197 2-4
+relay/.dev.vars.example
+  s_ba054bc8d35ce0::t_368479af81d197 1-9
+relay/AGENTS.md
+  s_ba054bc8d35ce0::t_368479af81d197 1-13
+AGENTS.md
+  s_ba054bc8d35ce0::t_368479af81d197 13,56,103-110,159
+relay/package.json
+  s_ba054bc8d35ce0::t_368479af81d197 1-22
+wrangler.jsonc
+  s_ba054bc8d35ce0::t_368479af81d197 34-38
+relay/src/endpoint.ts
+  s_ba054bc8d35ce0::t_368479af81d197 1-116
+ios/AGENTS.md
+  s_ba054bc8d35ce0::t_368479af81d197 23
+package.json
+  s_ba054bc8d35ce0::t_368479af81d197 161-163
+tsconfig.cloudflare.json
+  s_ba054bc8d35ce0::t_368479af81d197 7
+app/lib/mail/ingest.server.ts
+  s_ba054bc8d35ce0::t_368479af81d197 9,397-411
+  s_ba054bc8d35ce0::t_fc546300dac789 412-413
+relay/.gitignore
+  s_ba054bc8d35ce0::t_368479af81d197 1-3
+docs/ARCHITECTURE.md
+  s_ba054bc8d35ce0::t_368479af81d197 242-243,255
+app/lib/api/push.server.ts
+  s_ba054bc8d35ce0::t_368479af81d197 1-45
+app/lib/api/api.server.ts
+  s_ba054bc8d35ce0::t_368479af81d197 6,23,31,54,86-87,109,144
+relay/CLAUDE.md
+  s_ba054bc8d35ce0::t_368479af81d197 1-3
+GLOSSARY.md
+  s_ba054bc8d35ce0::t_368479af81d197 112-121
+relay/README.md
+  s_ba054bc8d35ce0::t_368479af81d197 1-40
+docs/PUSH.md
+  s_ba054bc8d35ce0::t_368479af81d197 1-56
+relay/wrangler.jsonc
+  s_ba054bc8d35ce0::t_368479af81d197 1-31
+relay/src/relay.ts
+  s_ba054bc8d35ce0::t_368479af81d197 1-518
+migrations/JOURNAL.json
+  s_ba054bc8d35ce0::t_368479af81d197 31-34
+test/push.test.ts
+  s_ba054bc8d35ce0::t_368479af81d197 1-686
+app/lib/push/push.server.ts
+  s_ba054bc8d35ce0::t_368479af81d197 1-470
+relay/oxlint.config.ts
+  s_ba054bc8d35ce0::t_368479af81d197 1-11
+relay/vitest.config.ts
+  s_ba054bc8d35ce0::t_368479af81d197 1-6
+relay/src/bytes.ts
+  s_ba054bc8d35ce0::t_368479af81d197 1-82
+docs/API.md
+  s_ba054bc8d35ce0::t_368479af81d197 239-248,251
+app/lib/push/web-push.server.ts
+  s_ba054bc8d35ce0::t_368479af81d197 1-274
+relay/tests/relay.test.ts
+  s_ba054bc8d35ce0::t_368479af81d197 1-545
+relay/tsconfig.json
+  s_ba054bc8d35ce0::t_368479af81d197 1-14
+relay/src/jwt.ts
+  s_ba054bc8d35ce0::t_368479af81d197 1-116
+.github/workflows/ci.yml
+  s_ba054bc8d35ce0::t_368479af81d197 51-53
+app/lib/api/routing.server.ts
+  s_ba054bc8d35ce0::t_368479af81d197 17-18
+app/db/schema.ts
+  s_ba054bc8d35ce0::t_368479af81d197 1409-1439
+relay/src/index.ts
+  s_ba054bc8d35ce0::t_368479af81d197 1-8
+.dev.vars.local.example
+  s_ba054bc8d35ce0::t_368479af81d197 28-30
+relay/src/json.ts
+  s_ba054bc8d35ce0::t_368479af81d197 1-28
+relay/src/providers.ts
+  s_ba054bc8d35ce0::t_368479af81d197 1-256
+migrations/0007_push_notifications.sql
+  s_ba054bc8d35ce0::t_368479af81d197 1-15
+ios/README.md
+  s_ba054bc8d35ce0::t_368479af81d197 53
+migrations/meta/0007_snapshot.json
+  s_ba054bc8d35ce0::t_84778f4188f9f7 1-5286
+migrations/meta/_journal.json
+  s_ba054bc8d35ce0::t_ea72702f40e3d0 53-59
+pnpm-lock.yaml
+  s_ba054bc8d35ce0::t_2f3c139cf243c9 317-331
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "bb5caa53b3013fb434b9b9ce5e6644765c051b6f",
+  "prompts": {},
+  "sessions": {
+    "s_ba054bc8d35ce0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2e505693-3afb-41f9-a842-2902468d9705",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Rik Visser <rik@rivi.software>"
+    }
+  }
+}
