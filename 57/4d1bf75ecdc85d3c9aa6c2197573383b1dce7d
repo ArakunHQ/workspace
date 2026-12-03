@@ -1,0 +1,54 @@
+app/lib/mail/sanitize.ts
+  s_ba054bc8d35ce0::t_db41b97dcf33d0 1166
+README.md
+  s_ba054bc8d35ce0::t_505256a00412dd 155,158-159
+  s_ba054bc8d35ce0::t_2d5ad51cfd73c7 157
+docs/ARCHITECTURE.md
+  s_ba054bc8d35ce0::t_505256a00412dd 169,193
+ios/README.md
+  s_ba054bc8d35ce0::t_505256a00412dd 5,57
+app/lib/api/mail.server.ts
+  s_ba054bc8d35ce0::t_cb024720dac8e7 140
+app/routes/api/health.ts
+  s_ba054bc8d35ce0::t_cb024720dac8e7 7-9
+app/routes/_app/drive.d.$nodeId.tsx
+  s_ba054bc8d35ce0::t_f19a49711a8a7e 54,600
+scripts/smoke.mjs
+  s_ba054bc8d35ce0::t_cb024720dac8e7 243,245
+app/components/drive/browser.tsx
+  s_ba054bc8d35ce0::t_f19a49711a8a7e 34,549
+test/drive.test.ts
+  s_ba054bc8d35ce0::t_705248f105cbb2 21,93-104
+app/routes/__root.tsx
+  s_ba054bc8d35ce0::t_cb024720dac8e7 116
+test/branding.test.ts
+  s_ba054bc8d35ce0::t_de8eca1846d497 4,6,323-354
+  s_ba054bc8d35ce0::t_0e3a7a3423705e 355
+ios/WorkspaceKit/Sources/WorkspaceKit/Auth/WorkspaceAddress.swift
+  s_ba054bc8d35ce0::t_2d5ad51cfd73c7 21-23
+AGENTS.md
+  s_ba054bc8d35ce0::t_705248f105cbb2 14
+ios/Workspace/Design/Components/BrandMarks.swift
+  s_ba054bc8d35ce0::t_505256a00412dd 3
+ios/AGENTS.md
+  s_ba054bc8d35ce0::t_505256a00412dd 8
+  s_ba054bc8d35ce0::t_638c88a29b1326 7
+app/routes/_app/route.tsx
+  s_ba054bc8d35ce0::t_cb024720dac8e7 614
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "574d1bf75ecdc85d3c9aa6c2197573383b1dce7d",
+  "prompts": {},
+  "sessions": {
+    "s_ba054bc8d35ce0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2e505693-3afb-41f9-a842-2902468d9705",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Rik Visser <rik@rivi.software>"
+    }
+  }
+}
