@@ -1,0 +1,19 @@
+wrangler.jsonc
+  s_945c399f0d4354::t_e880d1d41bf97a 19-21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "82ef986e648ff14f120f2ea8646982e63030da93",
+  "prompts": {},
+  "sessions": {
+    "s_945c399f0d4354": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f3b2f3e0-b475-40b4-b9fa-a82223a2bdc0",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Rik Visser <rik@rivi.software>"
+    }
+  }
+}
