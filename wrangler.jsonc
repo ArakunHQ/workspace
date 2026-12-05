@@ -16,11 +16,12 @@
     // Where the workspace runs: the origin of every link in a mail, the relying party of every passkey and the
     // origin the sign-in forms must post from. Set it to the Worker's address: the custom domain in `routes` below,
     // or its workers.dev address.
-    // Arakun: the custom domain workspace.arakun.dev, attached to the Worker in the dashboard rather than in `routes`.
-    "APP_URL": "https://workspace.arakun.dev",
+    // Arakun: the custom domain workspace.arakun.ai, attached to the Worker in the dashboard rather than in `routes`.
+    // workspace.arakun.dev answers with a redirect rule on the arakun.dev zone, so old links keep working.
+    "APP_URL": "https://workspace.arakun.ai",
     // Every mailbox is an address on this domain: onboarded in Email Service → Email Sending (DKIM, SPF, DMARC), so
     // the Worker sends as <mailbox>@<domain>, and in Email Routing (the MX), so inbound mail reaches `email()`.
-    "MAIL_DOMAIN": "arakun.dev",
+    "MAIL_DOMAIN": "arakun.ai",
     // Amazon SES's region (`@rivi-software/workers-mail`): mail goes out through SES once the secrets
     // SES_ACCESS_KEY_ID and SES_SECRET_ACCESS_KEY are set too (README, Amazon SES), and through the EMAIL binding
     // until then.
@@ -72,7 +73,8 @@
   // catch-all made in the dashboard is a destructive change Wrangler applies only after an interactive yes. Mail for
   // an address that is no mailbox or alias is refused by the Worker, so the sender gets a bounce (README, Email
   // Routing). Empty until the mail domain is onboarded in Email Routing.
-  // Arakun: left out on purpose. The rules for arakun.dev (privacy@, rik@, socials@ to this Worker, karlo@ forwarded)
+  // Arakun: left out on purpose. Mailboxes are on arakun.ai; each old arakun.dev address is kept as an alias, so its
+  // rule still delivers here. The rules for arakun.dev (privacy@, rik@, socials@ to this Worker, karlo@ forwarded)
   // were made in the dashboard; naming them here is a takeover Wrangler refuses in CI, and without the key Wrangler
   // leaves every rule as it is. Add the key once those rules are deleted in the dashboard.
 
