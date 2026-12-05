@@ -16,8 +16,9 @@
     // Where the workspace runs: the origin of every link in a mail, the relying party of every passkey and the
     // origin the sign-in forms must post from. Set it to the Worker's address: the custom domain in `routes` below,
     // or its workers.dev address.
-    // Arakun: the custom domain workspace.arakun.dev, attached to the Worker in the dashboard rather than in `routes`.
-    "APP_URL": "https://workspace.arakun.dev",
+    // Arakun: the custom domain workspace.arakun.ai, attached to the Worker in the dashboard rather than in `routes`.
+    // workspace.arakun.dev answers with a redirect rule on the arakun.dev zone, so old links keep working.
+    "APP_URL": "https://workspace.arakun.ai",
     // Every mailbox is an address on this domain: onboarded in Email Service → Email Sending (DKIM, SPF, DMARC), so
     // the Worker sends as <mailbox>@<domain>, and in Email Routing (the MX), so inbound mail reaches `email()`.
     "MAIL_DOMAIN": "arakun.ai",
